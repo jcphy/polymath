@@ -2,7 +2,7 @@
 id: semi-people
 topic: 半導體產業
 status: 待審
-updated: 2026-12-10.v2
+updated: 2026-12-10.v3
 sources:
   - id: S1
     type: 網站
@@ -105,7 +105,7 @@ sources:
 
 ### Q5（層級 3）
 - 問題：舉出兩個在 SOT-MRAM 上有代表性成果的研究機構，各說一項成果。
-- 參考答案：imec：2019 年在 300 mm 晶圓上做出可量產的 field-free SOT-MRAM 平台，整片晶圓次奈秒切換；工研院與台積電：IEDM 2023 共同發表 SOT-MRAM 陣列，寫入約 10 ns、功耗約 STT-MRAM 的 1%。
+- 參考答案：imec：2019 年在 300 mm 晶圓上做出可量產的 field-free SOT-MRAM 平台，整片晶圓次奈秒切換；工研院與台積電：IEDM 2023 共同發表 SOT-MRAM 陣列，速度可達 10 ns、功耗約 STT-MRAM 的 1%。
 - 評分要點：imec：300 mm field-free SOT-MRAM 平台；工研院與台積電：IEDM 2023 SOT-MRAM 陣列
 - 提示：一個在比利時，一個在新竹。
 - 出處：[S9][S10]
