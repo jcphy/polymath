@@ -1,8 +1,9 @@
 ---
 content_id: ml-leakage-frontier
-content_updated: 2026-12-10
+content_updated: 2026-12-10.v2
 verdict: 退回
 reviewed: 2026-12-10
+reviewed_commit: aa282ae   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核對象：分支 `claude/project-thread-ncu4qs` 的 `content/統計與ML陷阱/leakage-frontier.md`。查證日期皆為 2026-12-10。
@@ -35,3 +36,18 @@ reviewed: 2026-12-10
 - #14：Kapoor 現職不是普林斯頓。
 - #16：Zech 的單位寫錯。
 - 建議：#13、#15 可以解除不確定並補來源。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit aa282ae）
+
+上方是第一輪（v1）紀錄。v2 逐條對照第一輪要改的條目並查核新增說法；未改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #14 | Kapoor「現為加州大學柏克萊分校資訊學院助理教授」 | **錯誤** | https://www.ischool.berkeley.edu/news/2026/sayash-kapoor-joins-uc-berkeley-focus-artificial-intelligence | **這是我第一輪給錯的資訊。** 柏克萊 2026-07-28 的新聞寫他的職位 "will start in July 2027"。第一輪我依普林斯頓大學出版社的作者介紹寫「現為」，沒有查到到任日期。正確寫法：「已獲聘為柏克萊資訊學院助理教授，2027 年 7 月到任」，目前仍不能寫成現職 |
+| #16 | Zech 屬 California Pacific Medical Center；Oermann 屬西奈山伊坎醫學院 | 通過 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6219764 | |
+| #13 | 死鮭魚 2012 年搞笑諾貝爾獎 | 通過 | https://www.scientificamerican.com/blog/scicurious-brain/announcing-the-2012-ignobel-prizes/ | 建議把這個 2012 得獎名單頁加為來源，目前 [S4] 那頁沒寫年份 |
+| #15 | 《AI Snake Oil》2024，普林斯頓大學出版社 | 通過 | https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil | |
+
+**v2 總判定：退回。** 只剩 Kapoor 到任時間一處。

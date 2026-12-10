@@ -1,8 +1,9 @@
 ---
 content_id: stats-history
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: aa282ae   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核對象：分支 `claude/project-thread-ncu4qs` 的 `content/統計與ML陷阱/history.md`。查證日期皆為 2026-12-10。
@@ -35,3 +36,17 @@ reviewed: 2026-12-10
 
 - #7：刪「認為這個模型的假設是任意的」。Q3 提示的「被批評過於悲觀」可以保留。
 - 建議：加 Fisher 原文、OSC 原文為來源；S4（Wikipedia）換成 Ioannidis 史丹佛頁與 Jager & Leek 原文。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit aa282ae）
+
+上方是第一輪（v1）紀錄。v2 逐條對照第一輪要改的條目並查核新增說法；未改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #7 | 改為 Jager & Leek 認為論證 plausible、但質疑假設；用 2000–2010 五本頂尖醫學期刊摘要 p 值估計約 14% | 通過 | https://utstat.utoronto.ca/reid/sta2201s/Biostat-2014-Jager-1-12.pdf | |
+| 新 | S4、S6 換成 Jager & Leek 原文、OSC 原文；加 Ioannidis 史丹佛頁 | 通過 | 第一輪已核對 | |
+| 新 | 人物表「也被批評過於悲觀（Jager 與 Leek 估計約 14%）」 | 通過 | 同上 | |
+
+**v2 總判定：通過。** 可以登記（content_updated = 2026-12-10.v2）。
