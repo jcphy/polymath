@@ -1,8 +1,9 @@
 ---
 content_id: ml-eval-pitfalls
-content_updated: 2026-12-10
+content_updated: 2026-12-10.v2
 verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: de5e581   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核對象：分支 `claude/project-thread-ncu4qs` 的 `content/統計與ML陷阱/eval-pitfalls.md`。查證日期皆為 2026-12-10。模擬數字已在查核環境用 scikit-learn 重跑（iris 標籤、150×4 標準常態雜訊特徵）。
@@ -31,3 +32,11 @@ reviewed: 2026-12-10
 ## 總判定
 
 全部條目通過，可以登記。建議（非必要）：Kriegeskorte 的 RSA 與現職可解除「不確定」。
+
+---
+
+## 評分要點改版核對（2026-12-10.v2，2026-12-10，內容 commit de5e581）
+
+內容策劃依 App 的要求只改了每張卡片的「評分要點」一行（以 `git diff ce518be de5e581` 確認，其他行除 `updated` 外都沒動）。逐張對照：新要點都出自同張卡片的參考答案或內文，沒有新增事實。
+
+**判定：通過（維持）。**

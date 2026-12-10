@@ -1,9 +1,9 @@
 ---
 content_id: ml-leakage-frontier
-content_updated: 2026-12-10.v2
-verdict: 退回
+content_updated: 2026-12-10.v4
+verdict: 通過
 reviewed: 2026-12-10
-reviewed_commit: aa282ae   # 內容分支 claude/project-thread-ncu4qs
+reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核對象：分支 `claude/project-thread-ncu4qs` 的 `content/統計與ML陷阱/leakage-frontier.md`。查證日期皆為 2026-12-10。
@@ -51,3 +51,14 @@ reviewed_commit: aa282ae   # 內容分支 claude/project-thread-ncu4qs
 | #15 | 《AI Snake Oil》2024，普林斯頓大學出版社 | 通過 | https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil | |
 
 **v2 總判定：退回。** 只剩 Kapoor 到任時間一處。
+
+---
+
+## 重審（v4，2026-12-10，內容 commit 67dc578）
+
+| # | v4 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| Kapoor | 「已獲聘為加州大學柏克萊分校資訊學院助理教授，2027 年 7 月到任」 | 通過 | https://www.ischool.berkeley.edu/news/2026/sayash-kapoor-joins-uc-berkeley-focus-artificial-intelligence | 與柏克萊新聞 "will start in July 2027" 一致 |
+| 評分要點 | 改為以「；」分隔的內容要點 | 通過 | 同張卡片的參考答案與內文 | #Q2 新要點「換醫院後分佈改變」：內文與提示都談外部驗證，Zech 等 2018 的外院 AUC 較低（第一輪 #6 已核對），有依據。 |
+
+**v4 總判定：通過。**

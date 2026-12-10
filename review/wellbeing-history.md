@@ -1,9 +1,9 @@
 ---
 content_id: wellbeing-history
-content_updated: 2026-12-10.v2
+content_updated: 2026-12-10.v3
 verdict: 通過
 reviewed: 2026-12-10
-reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
+reviewed_commit: de5e581   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/history.md`。查證日期皆為 2026-12-10。
@@ -53,3 +53,11 @@ reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 | #15 | 解除不確定：Seligman 2000 批評人本心理學缺乏累積實證 | 通過 | ppintroarticle.pdf | 引句與原文一致 |
 
 **v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。
+
+---
+
+## 評分要點改版核對（2026-12-10.v3，2026-12-10，內容 commit de5e581）
+
+內容策劃依 App 的要求只改了每張卡片的「評分要點」一行（以 `git diff ce518be de5e581` 確認，其他行除 `updated` 外都沒動）。逐張對照：新要點都出自同張卡片的參考答案或內文，沒有新增事實。 #Q4 新要點「也研究什麼讓生活值得過」：Seligman & Csikszentmihalyi 2000 原文多次出現 "what makes life worth living"（https://ppc.sas.upenn.edu/sites/default/files/ppintroarticle.pdf），有依據。
+
+**判定：通過（維持）。**
