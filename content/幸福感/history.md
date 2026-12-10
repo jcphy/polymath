@@ -2,7 +2,7 @@
 id: wellbeing-history
 topic: 幸福感
 status: 待審
-updated: 2026-12-10
+updated: 2026-12-10.v2
 sources:
   - id: S1
     type: 書
