@@ -14,7 +14,7 @@ sources:
     url: https://eprints.whiterose.ac.uk/194459/9/happiness-and-ageresolving-the-debate.pdf
   - id: S3
     type: 網站
-    citation: World Happiness Report 2024, Chapter 1 摘要：Happiness and age
+    citation: World Happiness Report 2024, Chapter 2 摘要：Happiness and age
     url: https://worldhappiness.report/ed/2024/happiness-and-age-summary
   - id: S4
     type: 網站
@@ -26,7 +26,7 @@ sources:
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2910600
   - id: S6
     type: 網站
-    citation: Harvard Gazette, 2017-04, Good genes are nice, but joy is better（哈佛成人發展研究）
+    citation: Harvard Gazette, 2017-04-11, Over nearly 80 years, Harvard study has been showing how to live a healthy and happy life（哈佛成人發展研究）
     url: https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/
   - id: S7
     type: 論文
@@ -52,6 +52,18 @@ sources:
     type: 論文
     citation: Sandstrom, G. M., & Dunn, E. W., 2014, Social interactions and well-being: The surprising power of weak ties, Personality and Social Psychology Bulletin, 40(7), 910–922
     url: https://worlddatabaseofhappiness.eur.nl/publications/social-interactions-and-well-being-the-surprising-power-of-weak-ties-12167/
+  - id: S13
+    type: 網站
+    citation: Gallup, 2025, Global study reveals complex patterns in age and wellbeing（Global Flourishing Study 各國年齡型態）
+    url: https://news.gallup.com/opinion/gallup/660341/global-study-reveals-complex-patterns-age-wellbeing.aspx
+  - id: S14
+    type: 論文
+    citation: Fingerman, K. L., et al., 2025, More than an acquaintance, less than a friend: Fringeships（概念論文）, Review of General Psychology
+    url: https://scholarlyworks.adelphi.edu/esploro/outputs/journalArticle/More-than-an-Acquaintance-less-than/991004480649406266
+  - id: S15
+    type: 論文
+    citation: Carstensen, L. L., 2006, The influence of a sense of time on human development, Science, 312(5782), 1913–1915
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2790864
 ---
 
 ## 重點
@@ -60,14 +72,14 @@ sources:
 
 - **U 形說**：Blanchflower 與 Oswald（2008）報告生活幸福感隨年齡呈 U 形，中年最低；之後 Blanchflower 擴展到 145 國。[S2]
 - **批評**：Glenn（2009）、Bartram 認為 U 形依賴「放了哪些控制變項」，不放控制時不一定出現；Galambos 等人（2020）認為支持 U 形的證據不穩健。[S2]
-- **支持者的回應**：Blanchflower、Graham 與 Piper（2023）整理出 618 篇報告 U 形的研究，並用歐洲社會調查在 38 國中的 36 國找到 U 形（有放控制變項時）。[S2] 注意這是 U 形支持者寫的回應，對批評者的描述是他們的讀法。
-- **老化悖論與 SST**：老年人的身體與社交網絡都在縮小，情緒幸福感卻不差甚至更好。Carstensen 的社會情緒選擇理論（SST）解釋：當人感到剩下的時間有限，會把目標從「獲取資訊、擴展網絡」轉向「情緒意義」，因此主動篩選、保留親近的關係。[S1][S11]
+- **支持者的回應**：Blanchflower、Graham 與 Piper（2023）整理出 618 篇報告 U 形的研究，並報告用歐洲社會調查在 38 國中的 36 國找到 U 形（有放控制變項時；但原文正文的國家計數前後不一致）。[S2] 注意這是 U 形支持者寫的回應，對批評者的描述是他們的讀法。
+- **老化悖論與 SST**：老年人的身體與社交網絡都在縮小，情緒幸福感卻不差甚至更好。Carstensen 的社會情緒選擇理論（SST）解釋：當人感到剩下的時間有限，會把目標從「獲取資訊、擴展網絡」轉向「情緒意義」，因此主動篩選、保留親近的關係。[S1][S15][S11]
 
 ### 2. 前沿：年輕人的幸福感在下滑
 
 - **《世界幸福報告》2024**：在北美，年輕人（15–24 歲）的快樂自 2006–2010 年以來下降得很明顯，已經低於年長者；美國排名跌到第 23。[S3]
 - **全球興盛研究（Global Flourishing Study, GFS）**：哈佛的 VanderWeele 與 Baylor 的 Byron Johnson 主持，與 Gallup、開放科學中心（COS）合作，22 國、20 多萬人的追蹤調查；第一波結果 2025 年 4 月 30 日刊於 *Nature Mental Health* 等期刊。[S4]
-  - 平均而言，興盛分數在 18–49 歲大致持平，50 歲後才逐年上升，**沒有傳統的 U 形**；印度、埃及、肯亞、日本等國仍有 U 形，但美國、英國、澳洲、巴西沒有。[S4]
+  - 平均而言，興盛分數在 18–49 歲大致持平，50 歲後才逐年上升，**沒有傳統的 U 形**。各國型態差很多：美國、英國、澳洲、巴西、德國等隨年齡上升；印度、埃及、肯亞、坦尚尼亞、以色列、波蘭等隨年齡下降；日本與香港是 J 形（年輕人略高於中年、但低於老年）；印尼與中國是中年最高。[S4][S13]
   - 研究者的解讀是年輕人的幸福感比以前低（VanderWeele：「年輕人過得很辛苦」）。[S4]
   - 國家排名：印尼最高、日本最低；人均 GDP 越高，整體興盛反而略低：高收入國家在財務安全與生活評價上較高，中等收入國家在意義、利社會品格與親近關係上較高。[S4]
   - 限制：沒有低收入國家；各國調查時間、語言與文化不同，跨國比較要小心。[S4]
@@ -80,20 +92,20 @@ sources:
 - **弱連結的價值**（使用者筆記整理的文獻）[S11]：
   - Sandstrom 與 Dunn（2014）：和越多弱連結互動的日子，人們報告越高的快樂與歸屬感（相關研究）。[S12]
   - Epley 與 Schroeder（2014）：要求通勤者與陌生人交談，通勤經驗比獨處更正向，但人們事先預期相反。這是少數有操弄的證據。[S7]
-  - Collins 等人（2022）：超過 5 萬人的資料，互動對象的關係類型越多元，幸福感越高，且超出總互動量的效果。[S8]
+  - Collins 等人（2022）：超過 5 萬人的資料，互動對象的關係類型越多元，幸福感越高。[S8]（是否在控制總互動量後仍成立，本檔只讀了摘要，不確定。）
   - 但 Fingerman 等人（2020）在 65 歲以上的 313 人中發現：周邊關係與較多身體活動相關，**心情的關聯則是透過親近關係**。[S9]
   - Huxhold 等人（2020）：40 歲以上 802 人、三波追蹤，較弱的關係預測情緒隨年齡改變的程度，大於親近關係。[S10]
 - 使用者筆記的總結：周邊關係對心情的獨立貢獻有限，親近關係才是主力；弱連結的價值取決於關係性質（自願、規律、有些情感），不是單純數量；多數研究是相關而非因果。[S11]
 
 ## 人物與機構
 
-- Laura Carstensen（史丹佛大學，史丹佛長壽中心創始主任）：社會情緒選擇理論的提出者。[S1]（職稱依一般資料，未另行查證。）
+- Laura Carstensen（史丹佛大學，史丹佛長壽中心創始主任）：社會情緒選擇理論的提出者。[S1]（職稱依 https://longevity.stanford.edu/laura-carstensen ）
 - David Blanchflower（達特茅斯學院經濟學家）：幸福感 U 形說的主要倡議者。[S2]
 - Tyler VanderWeele（哈佛人類興盛計畫）與 Byron Johnson（Baylor 大學）：全球興盛研究的共同主持人。[S4]
 - Robert Waldinger（麻省總醫院、哈佛醫學院精神科醫師）：哈佛成人發展研究現任主持人；與 Marc Schulz 合著 *The Good Life*（2023）。[S6]
 - Julianne Holt-Lunstad（楊百翰大學）：社會連結與死亡率整合分析的第一作者。[S5]
-- Elizabeth Dunn（英屬哥倫比亞大學）：弱連結與幸福感、花錢在別人身上等研究。[S12]（所屬單位未在來源頁面直接確認，不確定。）
-- Karen Fingerman（德州大學奧斯汀分校）：研究晚年的周邊關係，提出「fringeships」概念。[S9][S11]
+- Elizabeth Dunn（英屬哥倫比亞大學心理系教授）：弱連結與幸福感的研究。[S12]（現職依 https://dunn.psych.ubc.ca/ ）
+- Karen Fingerman（德州大學奧斯汀分校）：研究晚年的周邊關係 [S9]；2025 年提出「fringeships」（介於熟人與朋友之間的關係）概念。[S14][S11]
 
 ## 卡片
 
@@ -109,7 +121,7 @@ sources:
 - 參考答案：有爭議。Blanchflower 等人找到大量 U 形證據，但批評者指出它依賴控制變項；2025 年的全球興盛研究在美、英、澳等國沒有看到 U 形，平均來說 50 歲前持平、50 歲後上升，研究者認為年輕人的幸福感變差了。
 - 評分要點：說出「有爭議」並舉出任一方的理由即可；提到「年輕人在下滑」最好。
 - 提示：U 形的「左半邊」需要年輕人比中年人快樂；如果年輕人變不快樂，U 就會變平。
-- 出處：[S2][S3][S4]
+- 出處：[S2][S3][S4][S13]
 
 ### Q3（層級 2）
 - 問題：如果想知道社會關係對健康有多重要，可以引用哪個整合分析？它的結果是什麼？

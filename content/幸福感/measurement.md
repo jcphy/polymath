@@ -36,6 +36,14 @@ sources:
     type: 筆記
     citation: 使用者筆記《年齡轉換演講QA準備與待驗證假說》第三節第 4 點（ATUS 當日感受 WETYPICAL 與 Cantril 不可混用）
     url: Obsidian Vault/Notes/年齡轉換演講QA準備與待驗證假說.md
+  - id: S9
+    type: 網站
+    citation: Greater Good Science Center（UC Berkeley）, Satisfaction With Life Scale 量表檔（題目與 1–7 計分）
+    url: https://ggsc.berkeley.edu/images/uploads/Satisfaction_With_Life_Scale.pdf
+  - id: S10
+    type: 論文
+    citation: Kahneman, D., & Deaton, A., 2010, High income improves evaluation of life but not emotional well-being, PNAS, 107(38), 16489–16493
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2944762
 ---
 
 ## 重點
@@ -44,14 +52,14 @@ sources:
 
 ### 1. 生活評價（evaluative）：回頭看整體生活
 
-- **生活滿意度量表（SWLS）**：Diener 等人 1985 年發表，5 題，每題 1 到 7 分同意程度，例如「大致上我的生活接近我的理想」。[S1]
+- **生活滿意度量表（SWLS）**：Diener 等人 1985 年發表，5 題，每題 1（非常不同意）到 7（非常同意），第一題是「In most ways my life is close to my ideal」（大致上我的生活接近我的理想）。[S1][S9]
 - **Cantril 梯子**：0 到 10，頂端是你能想像最好的生活，你現在站在哪一階。Gallup 世界民調用它做跨國比較。[S2]
 
 ### 2. 情緒感受（experienced／affective）：當下或最近覺得如何
 
 - **PANAS**：Watson、Clark 與 Tellegen 1988 年發表，正向情緒與負向情緒各 10 個形容詞，分開計分。[S3]
 - **經驗取樣（experience sampling, ESM）**：在日常生活中隨機時間點詢問「你現在感覺如何、在做什麼」。Killingsworth 與 Gilbert（2010）用 iPhone 網頁 app 蒐集 2,250 位志願者約 25 萬筆資料，發現人們有 46.9% 的清醒時間在想眼前以外的事，而且分心時比較不快樂；分心解釋的快樂變異（約 10.8%）比正在做什麼活動（約 4.6%）還多。[S5][S6]
-- **日重建法（Day Reconstruction Method, DRM）**：Kahneman 等人 2004 年提出，請受訪者把昨天切成一段段事件，逐段回憶在做什麼、和誰、感受如何。它結合時間日誌與經驗取樣，以 909 位在職女性驗證，結果與經驗取樣接近，但成本低很多。[S4]
+- **日重建法（Day Reconstruction Method, DRM）**：Kahneman 等人 2004 年提出，請受訪者把昨天切成一段段事件，逐段回憶在做什麼、和誰、感受如何。它結合時間日誌與經驗取樣，以 909 位在職女性驗證，結果與經驗取樣接近，而且不必在生活中即時打斷受訪者。[S4]
 
 ### 3. 多面向的「興盛」（flourishing）
 
@@ -60,14 +68,14 @@ sources:
 ### 為什麼這個區分重要：一個使用者自己的例子
 
 - 使用者的 STPM 演講準備筆記提醒：平日／週末分析用的依變項是 ATUS 的當日感受（WETYPICAL），簡報講的是生活滿意度（Cantril），**兩者不可混用**。[S8] 這正是「感受 vs. 評價」在真實研究中的陷阱。
-- 錢與幸福的爭論（見 money.md）也是同一個問題：Kahneman 與 Deaton 2010 發現收入對「生活評價」持續有用，對「情緒感受」才出現高原。
+- 錢與幸福的爭論（見 money.md）也是同一個問題：Kahneman 與 Deaton 2010 發現收入對「生活評價」持續有用，對「情緒感受」才出現高原。[S10]
 
 ## 人物與機構
 
 - Ed Diener：SWLS 的第一作者。[S1]
 - Daniel Kahneman（普林斯頓，已故）：推動「經驗到的幸福」與 DRM，強調記憶中的評價與當下感受不同。[S4]
 - Matthew Killingsworth（現於賓州大學華頓商學院）：用手機經驗取樣大規模量測當下快樂。[S5]
-- Margaret L. Kern（墨爾本大學）：PERMA-Profiler 的作者之一。[S7]（所屬單位依論文作者欄；目前任職狀態未另行查證，不確定。）
+- Margaret（Peggy）L. Kern（墨爾本大學教育學院幸福科學中心教授）：PERMA-Profiler 的作者之一。[S7]（現職依墨爾本大學 Pursuit 個人頁：https://pursuit.unimelb.edu.au/individuals/professor-peggy-kern ）
 
 ## 卡片
 
@@ -87,7 +95,7 @@ sources:
 
 ### Q3（層級 2）
 - 問題：如果你要研究「一天中哪些活動讓人比較開心」，但預算不夠做手機即時取樣，可以用什麼方法？它怎麼運作？
-- 參考答案：日重建法（DRM）。請受訪者把前一天切成一連串事件，逐段回憶做什麼、和誰在一起、感受如何；Kahneman 等人 2004 年用 909 位在職女性驗證，結果與經驗取樣接近。
+- 參考答案：日重建法（DRM）。請受訪者把前一天切成一連串事件，逐段回憶做什麼、和誰在一起、感受如何；Kahneman 等人 2004 年用 909 位在職女性驗證，結果與經驗取樣接近，且不需要即時打斷受訪者。
 - 評分要點：說出「回憶昨天、分段打分」的精神即可；名字想不起來不扣分。
 - 提示：DRM 的設計是先讓人重建時間序列，再問感受，用來降低回憶偏誤。
 - 出處：[S4]

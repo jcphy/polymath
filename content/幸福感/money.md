@@ -5,9 +5,17 @@ status: 待審
 updated: 2026-12-10
 sources:
   - id: S1
+    type: 論文
+    citation: Easterlin, R. A., 1974, Does economic growth improve the human lot? Some empirical evidence, in David & Reder (eds.), Nations and Households in Economic Growth, Academic Press（MPRA 收錄原文）
+    url: https://mpra.ub.uni-muenchen.de/111773/
+  - id: S7
+    type: 論文
+    citation: Easterlin, R. A., 2016/2017, Paradox lost?, IZA Discussion Paper 9676（期刊版：Review of Behavioral Economics, 4(4), 2017）
+    url: https://docs.iza.org/dp9676.pdf
+  - id: S8
     type: 網站
-    citation: Wikipedia, Easterlin paradox（彙整 Easterlin 1974、Stevenson & Wolfers 2008、Easterlin 2017 "Paradox Lost?"）
-    url: https://en.wikipedia.org/wiki/Easterlin_paradox
+    citation: National Academy of Sciences, Biographical Memoir: Richard A. Easterlin（2024-12-16 過世）
+    url: https://www.nasonline.org/wp-content/uploads/2026/01/Easterlin-Richard.pdf
   - id: S2
     type: 論文
     citation: Stevenson, B., & Wolfers, J., 2008, Economic growth and subjective well-being: Reassessing the Easterlin paradox, Brookings Papers on Economic Activity, Spring 2008
@@ -24,19 +32,15 @@ sources:
     type: 論文
     citation: Killingsworth, M. A., Kahneman, D., & Mellers, B., 2023, Income and emotional well-being: A conflict resolved, PNAS, 120(10), e2208661120
     url: https://andrewmbailey.com/money/readings/killingsworth.pdf
-  - id: S6
-    type: 論文
-    citation: Buttrick, N., & Oishi, S., 2023, Money and happiness: A consideration of history and psychological mechanisms, PNAS, 120(13), e2301893120（對 S5 的評論）
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10068796/
 ---
 
 ## 重點
 
 ### 1. 國家層次：Easterlin 悖論（1974 起，至今未完全落幕）
 
-- Easterlin（1974）：在同一時間點，不論國內或跨國，收入越高的人越快樂；但隨著國家長期變富，平均快樂並沒有跟著上升。[S1]
-- Stevenson 與 Wolfers（2008）反駁：用更多國家與更長的資料，快樂與收入在跨國與時間序列上都有正相關，日本早期「平坦」的趨勢可能來自問卷題目改版。[S1][S2]
-- Easterlin（2017，〈Paradox Lost?〉）再回應：那些正相關多半來自短期的景氣波動，不能代表長期趨勢。[S1]
+- Easterlin（1974）：在一國之內，每份調查都顯示收入較高的人較快樂；但美國 1946 年後收入上升，平均快樂並沒有跟著上升。至於跨國在同一時間點是否有正相關，他當時認為「不確定」。[S1]
+- Stevenson 與 Wolfers（2008）反駁：用更多國家與更長的資料，跨國比較有明確的正相關、沒有飽和點，經濟成長也與快樂上升相關。[S2]
+- Easterlin（2016 工作論文、2017 期刊版〈Paradox Lost?〉）再回應：把短期景氣波動和長期成長混在一起，迴歸斜率才會從水平變成正的；長期趨勢仍不相關。[S7]
 - 現況：兩方仍各有支持者。這張卡的重點是「時間尺度」決定答案，不是誰贏。（不確定：學界目前的主流傾向哪一邊，本檔沒有找到可靠的整體評估，不下結論。）
 
 ### 2. 個人層次：「年收入 7.5 萬美元高原」的興衰
@@ -48,7 +52,6 @@ sources:
   - **最不快樂的約 20%** 才會在約 10 萬美元後趨平；第 15 百分位在 10 萬美元以上的斜率接近零。
   - 最快樂的那群人，10 萬美元以上反而上升得更快。
   - 作者對 2010 年「高原」的解釋：那份資料的情緒題是是非題（昨天有沒有某種感受），高收入者多半拿到最高分，出現天花板效應，所以這些題目「只適合量不快樂」，看到的其實是不快樂族群的樣子。[S5]
-- 評論者 Buttrick 與 Oishi 的整理：收入像是一個「地板」：低於約 10 萬美元時，越窮的人底部越悲慘；高於此數，痛苦就跟收入無關。[S6]
 - 注意：相關係數其實很小。2023 論文中平均快樂與 log(收入) 的相關約 0.09。[S5] 「有關係」不等於「關係很大」。
 
 ### 為什麼這段歷史值得學
@@ -57,7 +60,7 @@ sources:
 
 ## 人物與機構
 
-- Richard Easterlin（南加大經濟學家）：提出 Easterlin 悖論，開啟幸福經濟學。[S1]（目前狀態未另行查證。）
+- Richard Easterlin（南加大經濟學家，2024 年 12 月 16 日過世，享年 98 歲）：提出 Easterlin 悖論，開啟幸福經濟學。[S1][S8]
 - Betsey Stevenson 與 Justin Wolfers（密西根大學經濟學家）：以大型跨國資料挑戰 Easterlin 悖論。[S2]（所屬單位依密西根大學 Ford 公共政策學院教師頁：https://fordschool.umich.edu/faculty/betsey-stevenson ）
 - Daniel Kahneman（普林斯頓，2002 年諾貝爾經濟學獎，2024 年過世）與 Angus Deaton（普林斯頓，2015 年諾貝爾經濟學獎）：2010 年 7.5 萬美元研究的作者。[S3]
 - Matthew Killingsworth（賓州大學華頓商學院）：用手機經驗取樣挑戰高原說，並參與 2023 對抗式合作。[S4][S5]
@@ -67,10 +70,10 @@ sources:
 
 ### Q1（層級 1）
 - 問題：「Easterlin 悖論」說的是什麼？
-- 參考答案：同一時間點，有錢的人（或國家）比較快樂；但一個國家長期變富，平均快樂卻沒有跟著上升。
+- 參考答案：在一國之內、同一時間點，有錢的人比較快樂；但一個國家長期變富，平均快樂卻沒有跟著上升。
 - 評分要點：抓到「橫斷面有關、長期趨勢無關」的對比就是滿分。只說「錢買不到快樂」算部分對，要補上「時間尺度」這一層。
 - 提示：Stevenson 與 Wolfers 2008 年反駁，Easterlin 2017 年再回應，爭論還在繼續。
-- 出處：[S1][S2]
+- 出處：[S1][S2][S7]
 
 ### Q2（層級 1）
 - 問題：Kahneman 與 Deaton 2010 年那篇常被引用為「年收入 7.5 萬美元以上錢就買不到快樂」的研究，原本的結論其實分成哪兩半？
@@ -97,5 +100,5 @@ sources:
 - 問題：Killingsworth 2021 的資料規模大約是多少？
 - 參考答案：約 173 萬筆經驗取樣回報，來自 33,391 位美國在職成人。
 - 評分要點：細節題，答出「上百萬筆、三萬多人」就算對。
-- 提示：2010 年 Kahneman 與 Deaton 的資料是 45 萬多筆電話調查回答，量法完全不同。
+- 提示：2010 年 Kahneman 與 Deaton 的資料是 Gallup 每日調查中 45 萬多筆回答，量法和經驗取樣完全不同。
 - 出處：[S4][S5][S3]
