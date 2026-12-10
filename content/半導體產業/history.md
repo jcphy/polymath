@@ -2,7 +2,7 @@
 id: semi-history
 topic: 半導體產業
 status: 待審
-updated: 2026-12-10.v2
+updated: 2026-12-10.v3
 sources:
   - id: S1
     type: 網站
@@ -32,6 +32,10 @@ sources:
     type: 網站
     citation: Computer History Museum, Morris Chang 介紹頁（Honorary Council）
     url: https://computerhistory.org/profile/morris-chang-honorary-council/
+  - id: S8
+    type: 年報
+    citation: TSMC, 2024 Annual Report, p.19（"to never compete with its customers"）
+    url: https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page19.html
 ---
 
 ## 重點
@@ -47,7 +51,7 @@ sources:
 
 ### 3. Dennard 縮放與它的終結
 
-- 1974 年 Dennard 等人的論文提出 MOSFET 的縮放規則：尺寸、電壓等依同一比例縮小。一般的推論是電晶體縮小時**功率密度大致不變**，所以可以塞進更多電晶體又不變熱。[S3]（「功率密度不變」是後人對此規則的通俗總結，本檔未從原文逐字確認。）
+- 1974 年 Dennard 等人的論文提出 MOSFET 的縮放規則：尺寸、電壓等依同一比例縮小。一般的推論是電晶體縮小時**功率密度大致不變**，所以可以塞進更多電晶體又不變熱。[S3]（原文 Table I 列出功率密度的縮放因子為 1。）
 - 2000 年代初期起，這個好處逐漸消失（ISCA 回顧文說「32 奈米以下」的元件已拿不到）：功率不再跟著等比例下降。產業轉向多核心，但功率限制讓晶片上一部分必須關著，這部分叫「暗矽」（dark silicon）。[S7]
 - 關鍵區分：摩爾定律（電晶體數量）還在走，Dennard 縮放（每顆電晶體越小越省電）先停了。
 
@@ -86,7 +90,7 @@ sources:
 - 參考答案：台積電只幫客戶製造晶片，不設計自有品牌產品，不和客戶競爭；Intel 傳統上自己設計也自己製造。代工模式讓沒有工廠的 IC 設計公司得以存在。
 - 評分要點：台積電只製造、不設計自有品牌產品；不和客戶競爭；讓沒有工廠的 IC 設計公司得以存在
 - 提示：沒有工廠的 IC 設計公司（fabless）能夠出現，靠的就是這種代工模式。
-- 出處：[S5][S6]
+- 出處：[S5][S6][S8]
 
 ### Q3（層級 2）
 - 問題：「Dennard 縮放」是什麼？它在什麼時候、為什麼失效？
