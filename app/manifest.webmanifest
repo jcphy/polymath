@@ -1,0 +1,12 @@
+{
+  "name": "Polymath",
+  "short_name": "Polymath",
+  "description": "零壓力的知識微學習：一兩分鐘的小問答。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f3",
+  "theme_color": "#1f4f56",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
