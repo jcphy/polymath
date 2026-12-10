@@ -1,9 +1,9 @@
 ---
 content_id: wellbeing-people
-content_updated: 2026-12-10.v2
+content_updated: 2026-12-10.v3
 verdict: 通過
 reviewed: 2026-12-10
-reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
+reviewed_commit: de5e581   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/people.md`。查證日期皆為 2026-12-10。
@@ -69,3 +69,11 @@ reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 | 新 | S3、S4、S6 換成教師頁、個人網站、UBC 頁 | 通過 | | |
 
 **v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。
+
+---
+
+## 評分要點改版核對（2026-12-10.v3，2026-12-10，內容 commit de5e581）
+
+內容策劃依 App 的要求只改了每張卡片的「評分要點」一行（以 `git diff ce518be de5e581` 確認，其他行除 `updated` 外都沒動）。逐張對照：新要點都出自同張卡片的參考答案或內文，沒有新增事實。
+
+**判定：通過（維持）。**

@@ -1,9 +1,9 @@
 ---
 content_id: quantum-communication
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v3
+verdict: 通過
 reviewed: 2026-12-10
-reviewed_commit: eda731b   # 內容分支 claude/project-thread-ncu4qs
+reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核日期 2026-12-10。
@@ -30,3 +30,15 @@ reviewed_commit: eda731b   # 內容分支 claude/project-thread-ncu4qs
 
 - #13：刪「黃元榮」，只寫 Won-Young Hwang。
 - 建議：#6 加「（作者自述）」。
+
+---
+
+## 重審（v3，2026-12-10，內容 commit 67dc578）
+
+| # | v3 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #13 | 拿掉「黃元榮」等中文名，人物只寫 Won-Young Hwang、Hoi-Kwong Lo、Xiongfeng Ma、Kai Chen | 通過 | 第一輪 #13 的論文作者欄 | |
+| 新 | Lo、Ma、Chen 2005「第一個嚴謹的安全分析」加「（作者自述）」 | 通過 | 第一輪核對的 Lo–Ma–Chen 論文 | 歸屬清楚 |
+| 評分要點 | 改為內容要點 | 通過 | 同張卡片參考答案 | 沒有新增事實 |
+
+**v3 總判定：通過。**

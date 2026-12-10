@@ -1,9 +1,9 @@
 ---
 content_id: quantum-platforms
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v3
+verdict: 通過
 reviewed: 2026-12-10
-reviewed_commit: eda731b   # 內容分支 claude/project-thread-ncu4qs
+reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核日期 2026-12-10。這個項目時效性高，下列「截至」日期以查證來源為準。
@@ -33,3 +33,15 @@ reviewed_commit: eda731b   # 內容分支 claude/project-thread-ncu4qs
 
 - #7：撤稿原因分開寫「作者承認」與「批評者指控」。
 - #9（含 Q2 參考答案與提示）：「尚未展示編織或邏輯閘」改引正確來源。
+
+---
+
+## 重審（v3，2026-12-10，內容 commit 67dc578）
+
+| # | v3 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #7 | 撤稿原因分開寫：作者承認未說明的電荷跳動修正與圖軸標錯、「科學嚴謹度不足」；「排除矛盾數據」標為 Frolov 與 Mourik 的指控 | 通過 | 第一輪 #7 已核對的撤稿聲明與報導 | 歸屬已分清 |
+| #9 | Majorana 2「仍是原型結構，更複雜的糾錯操作是之後的工作，技術論文尚未經同儕審查」；Q2 參考答案同步 | 通過 | 第一輪 #9 的 Quantum Insider 報導 | 與報導原意一致，不再出現「尚未展示編織或邏輯閘」 |
+| 評分要點 | 改為內容要點 | 通過 | 同張卡片參考答案 | 沒有新增事實 |
+
+**v3 總判定：通過。**
