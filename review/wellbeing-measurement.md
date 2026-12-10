@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-measurement
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/measurement.md`。查證日期皆為 2026-12-10。
@@ -37,3 +38,18 @@ reviewed: 2026-12-10
 - #9：「成本低很多」需補原文出處，或改寫。
 - #15：補來源標記。
 - 可以更新：Kern 現職（#18）。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #2 | SWLS 1–7 計分與第一題原文 | 通過 | https://ggsc.berkeley.edu/images/uploads/Satisfaction_With_Life_Scale.pdf | 量表檔：1 完全不同意到 7 完全同意；第一題 "In most ways my life is close to my ideal." |
+| #9 | DRM 改為「不必在生活中即時打斷受訪者」 | 通過 | https://pubmed.ncbi.nlm.nih.gov/15576620/ | 由方法設計（隔天回憶）直接推得 |
+| #15 | 補 Kahneman & Deaton 來源 | 通過 | PMC2944762 | |
+| #18 | Kern 現職 | 通過 | https://pursuit.unimelb.edu.au/individuals/professor-peggy-kern | |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。

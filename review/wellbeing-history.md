@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-history
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/history.md`。查證日期皆為 2026-12-10。
@@ -37,3 +38,18 @@ reviewed: 2026-12-10
 - #3：刪掉「全國調查」，改成「多個都會區樣本的調查」。
 - #8：S6 改引 Easterlin 1974 原文（MPRA 111773），不要用 Wikipedia。
 - 建議（非退回理由）：S2 加 WHR about 頁；S3 加 Diener 等 1999；S4 加 Ryff 2014 回顧；時間線中 1974 排在 1984 之後，建議依年份排序。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #3 | Bradburn 改為多個都會區樣本 | 通過 | NORC PDF 附錄 | |
+| #8 | Easterlin 改為「一國之內」、改引 MPRA 原文 | 通過 | https://mpra.ub.uni-muenchen.de/111773/ | |
+| 新 | Diener 等 1999、Ryff 2014 加為來源；時間線依年份重排 | 通過 | 第一輪已核對 | |
+| #15 | 解除不確定：Seligman 2000 批評人本心理學缺乏累積實證 | 通過 | ppintroarticle.pdf | 引句與原文一致 |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。

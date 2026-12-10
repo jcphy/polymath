@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-people
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/people.md`。查證日期皆為 2026-12-10。
@@ -50,3 +51,21 @@ reviewed: 2026-12-10
 - #6、#17、#28：補一手出處，或刪掉年份與細節。
 - 建議：S3、S4、S6 三個 Wikipedia 來源改成一手或官方頁。
 - 可以更新：Ryff（#9）的「未直接確認」可移除。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #6 | PERMA 改引 Butler & Kern 2016，不再說出自 *Flourish* | 通過 | https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526 | |
+| #17 | 刪 2008 | 通過 | — | |
+| #24 | WHR 改為第 2 章 | 通過 | worldhappiness.report | |
+| #28 | Q5 改問第一份 WHR 的場合與編者 | 通過 | https://blogs.ubc.ca/helliwell/professional-activities-biography/ | UBC 頁："with Richard Layard and Jeffrey Sachs for the April 2, 2012 UN meeting on Happiness" |
+| 新 | Helliwell 與 Putnam 合寫〈The Social Context of Well-Being〉 | 通過 | 同上 | |
+| 新 | Fredrickson：短暫正向情緒拓寬注意與行動，長期累積復原力等資源 | 通過 | https://pmc.ncbi.nlm.nih.gov/articles/PMC1693418 | Fredrickson 2004 摘要支持「拓寬」與「累積資源」；S3 教師頁只寫到復原力。建議把這篇加為來源 |
+| 新 | S3、S4、S6 換成教師頁、個人網站、UBC 頁 | 通過 | | |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。

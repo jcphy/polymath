@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-age-social
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/age-social.md`。查證日期皆為 2026-12-10。
@@ -58,3 +59,21 @@ reviewed: 2026-12-10
 - #39：fringeships 改引 2025 原文。
 - #5、#23、#27：改寫或補一手出處。
 - 可以更新：Carstensen、Dunn 的「未查證／不確定」可移除。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #5 | 註明原文國家計數不一致 | 通過 | Blanchflower 等 2023 | |
+| #9 | WHR 改為第 2 章 | 通過 | worldhappiness.report | |
+| #13 | 各國型態：美、英、澳、巴、德等上升；印度、埃及、肯亞、坦尚尼亞、以色列、波蘭下降；日本、香港 J 形；印尼、中國中年最高 | 通過 | https://news.gallup.com/opinion/gallup/660341/global-study-reveals-complex-patterns-age-wellbeing.aspx | 與 Gallup 文章逐國吻合（文章稱中年最高為 inverse J） |
+| #23 | Gazette 標題更正 | 通過 | Harvard Gazette 2017-04-11 | |
+| #27 | 刪「超出總互動量」，改標不確定 | 通過 | https://replications.clearerthinking.org/replication-2022pnas119-43 | 現在的說法正確。補充：原論文確有控制面對面互動量後仍顯著（β = 0.13），獨立重複研究依預先登記方法重現成功。內容可解除不確定並引這頁 |
+| #39 | fringeships 改引 Fingerman 等 2025 | 通過 | https://scholarlyworks.adelphi.edu/esploro/outputs/journalArticle/More-than-an-Acquaintance-less-than/991004480649406266 | *Review of General Psychology*，2025-07-28；摘要定義吻合 |
+| 新 | 加 Carstensen 2006 為 S15；Carstensen、Dunn 現職 | 通過 | PMC2790864；第一輪查證頁面 | |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。

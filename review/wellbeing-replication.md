@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-replication
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/replication.md`。查證日期皆為 2026-12-10。
@@ -47,3 +48,21 @@ reviewed: 2026-12-10
 - #2、#5：引 Brown, Sokal & Friedman 2013 原文，不用 Wikipedia。
 - #28：改寫或補來源。
 - 可以更新：#4 Sokal 職稱、#20 回應論文出處。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #2、#5 | 批評原文改引 arXiv 1307.7006，用詞照摘要 | 通過 | https://arxiv.org/abs/1307.7006 | 摘要："no theoretical or empirical justification for the use of differential equations drawn from fluid dynamics"；"numerous fundamental conceptual and mathematical errors" |
+| #13 | 刪「二到三倍」，改為因整合分析而異 | 通過 | PMC6541265 | |
+| #20 | 加 Sheldon & Lyubomirsky 2021 為 S7 | 通過 | https://escholarship.org/content/qt6wb2g3fw/qt6wb2g3fw.pdf | 「過了它的有用期」對應原文 "may have outlived its usefulness"。頁碼 145–154 未另行核對，DOI 正確 |
+| #21 | 「極度簡化」標明是訪談用語 | 通過 | Greater Good | |
+| #27 | Q1 提示改為「三個案例中有兩個」 | 通過 | | |
+| #28 | 改為案例 1 與 3 原作者部分退讓，案例 2 未找到來源 | 通過 | Retraction Watch；Sheldon & Lyubomirsky 2021 | |
+| 新 | Sokal、Rohrer、Lyubomirsky 現職 | 通過 | 第一輪查證頁面 | |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。

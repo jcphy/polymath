@@ -1,8 +1,9 @@
 ---
 content_id: wellbeing-money
-content_updated: 2026-12-10
-verdict: 退回
+content_updated: 2026-12-10.v2
+verdict: 通過
 reviewed: 2026-12-10
+reviewed_commit: 08abe02   # 內容分支 claude/project-thread-ncu4qs
 ---
 
 查核分支：`claude/project-thread-ncu4qs` 的 `content/幸福感/money.md`。查證日期皆為 2026-12-10。
@@ -40,3 +41,21 @@ reviewed: 2026-12-10
 - #17：Easterlin 已於 2024 年過世。
 - #4、#15、#22：補一手出處或改寫。
 - S1（Wikipedia）整個換成 Easterlin 1974 原文、IZA DP 9676、Stevenson & Wolfers 2008 原文。
+
+---
+
+## 重審（v2，2026-12-10，內容 commit 08abe02）
+
+上方是第一輪（v1）的紀錄，保留作為歷史。v2 逐條對照第一輪要改的條目，並查核新增的說法；第一輪已通過、v2 沒改動的條目沿用原判定。
+
+| # | v2 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #1 | 改為「一國之內」，明寫 1974 認為跨國關係不確定；Q1 同步 | 通過 | https://mpra.ub.uni-muenchen.de/111773/ | |
+| #3 | Stevenson & Wolfers 改依摘要描述 | 通過 | Brookings 摘要頁 | |
+| #4 | 刪除日本題目改版說法 | 通過 | — | 已刪 |
+| #5 | Paradox Lost? 改引 IZA DP 9676，描述與原文一致 | 通過 | https://docs.iza.org/dp9676.pdf | |
+| #15 | 刪除 Buttrick & Oishi 段落 | 通過 | — | 已刪 |
+| #17 | Easterlin 2024-12-16 過世，享年 98 | 通過 | https://www.nasonline.org/wp-content/uploads/2026/01/Easterlin-Richard.pdf | |
+| #22 | 「電話調查」改為 Gallup 每日調查 | 通過 | PMC2944762 | |
+
+**v2 總判定：通過。** 所有條目皆通過，可以登記（content_updated = 2026-12-10.v2）。
