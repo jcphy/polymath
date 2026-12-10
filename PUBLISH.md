@@ -7,6 +7,9 @@ App 只載入這裡列出的內容項目。只有總協調能修改這個檔案�
 | 內容 id | 內容版本 | 內容檔 | 查核紀錄 | 登記日期 |
 |---|---|---|---|---|
 | semi-frontier | 2026-12-10.v2 | content/半導體產業/frontier.md | review/semi-frontier.md | 2026-12-10 |
+| semi-history | 2026-12-10.v3 | content/半導體產業/history.md | review/semi-history.md | 2026-12-10 |
+| semi-mram | 2026-12-10.v3 | content/半導體產業/mram.md | review/semi-mram.md | 2026-12-10 |
+| semi-people | 2026-12-10.v3 | content/半導體產業/people.md | review/semi-people.md | 2026-12-10 |
 | wellbeing-age-social | 2026-12-10.v3 | content/幸福感/age-social.md | review/wellbeing-age-social.md | 2026-12-10 |
 | wellbeing-history | 2026-12-10.v3 | content/幸福感/history.md | review/wellbeing-history.md | 2026-12-10 |
 | wellbeing-measurement | 2026-12-10.v3 | content/幸福感/measurement.md | review/wellbeing-measurement.md | 2026-12-10 |
