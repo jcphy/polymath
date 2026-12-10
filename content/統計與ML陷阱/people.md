@@ -2,7 +2,7 @@
 id: stats-ml-people
 topic: 統計與 ML 陷阱
 status: 待審
-updated: 2026-12-10.v2
+updated: 2026-12-10.v3
 sources:
   - id: S1
     type: 網站
@@ -89,20 +89,20 @@ sources:
 ### Q1（層級 1）
 - 問題：如果你想追蹤「研究可不可信」這個議題，有哪個機構和哪位學者值得關注？
 - 參考答案：例如開放科學中心（Brian Nosek）、John Ioannidis；ML 方面可以關注 Narayanan（普林斯頓）與 Kapoor（現於柏克萊）。
-- 評分要點：說出任一個即可。
+- 評分要點：開放科學中心（Brian Nosek）；John Ioannidis；Narayanan 與 Kapoor
 - 提示：開放科學中心也替全球興盛研究託管公開資料，和幸福感主題連得起來。
 - 出處：[S1][S2][S5][S10][S11]
 
 ### Q2（層級 2）
 - 問題：神經影像領域中，「樣本太小」與「double dipping」各有一篇代表性的警示論文，作者是誰？
 - 參考答案：樣本太小：Marek 等人（2022，*Nature*）；double dipping：Kriegeskorte 等人（2009，*Nature Neuroscience*）。
-- 評分要點：說出任一個作者即可。
+- 評分要點：樣本太小：Marek 等人（2022）；double dipping：Kriegeskorte 等人（2009）
 - 提示：兩篇的共同訊息是「樣本內的結果會高估樣本外的表現」。
 - 出處：[S4][S6]
 
 ### Q3（層級 2）
 - 問題：Narayanan 與 Kapoor 對 ML 研究提出的「模型資訊表」要作者論證哪三件事？
 - 參考答案：訓練與測試資料乾淨分開、特徵是正當的（不含由答案衍生的資訊）、測試集的分佈符合想推論的對象。
-- 評分要點：說出兩件即可。
+- 評分要點：訓練與測試乾淨分開；特徵正當；測試分佈符合推論對象
 - 提示：第三件正是 Zech 等人肺炎模型跨院失靈的原因。
 - 出處：[S5]

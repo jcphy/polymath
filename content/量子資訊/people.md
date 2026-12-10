@@ -2,7 +2,7 @@
 id: quantum-people
 topic: 量子資訊
 status: 待審
-updated: 2026-12-10
+updated: 2026-12-10.v2
 sources:
   - id: S1
     type: 網站
@@ -84,20 +84,20 @@ sources:
 ### Q1（層級 1）
 - 問題：說出兩家走不同路線的量子計算公司，並說明它們各走哪條路線。
 - 參考答案：例如 Google 與 IBM（超導）、Microsoft（拓撲）、IonQ 與 Quantinuum（離子）、QuEra 與 Atom Computing（中性原子）、PsiQuantum（光子）、Diraq（矽自旋）。
-- 評分要點：兩家公司配對正確即是滿分。
+- 評分要點：兩家公司；各自的路線（例如 Google 超導、IonQ 離子）
 - 提示：DARPA QBI 的 Stage C 名單橫跨了五種路線。
 - 出處：[S6]
 
 ### Q2（層級 2）
 - 問題：如果想追蹤「量子糾錯」最新進展，有哪兩個團隊的結果是近年里程碑？
 - 參考答案：Google Quantum AI 的 Willow（首次清楚展示低於表面碼閾值）；哈佛 Lukin 團隊與 QuEra 的中性原子邏輯處理器。
-- 評分要點：說出任一即可。
+- 評分要點：Google Quantum AI 的 Willow；哈佛 Lukin 團隊與 QuEra 的中性原子邏輯處理器
 - 提示：兩者分別代表超導與中性原子兩條路線。
 - 出處：[S5][S7]
 
 ### Q3（層級 2）
 - 問題：與矽自旋量子位元最相關的公司有哪些？為什麼這條路線和半導體產業特別有關？
 - 參考答案：Diraq、Quantum Motion、Silicon Quantum Computing（以及 Intel）。因為元件可以用 CMOS 製程與既有晶圓廠製造，理論上最容易大量擴展。
-- 評分要點：說出一家公司加上「CMOS 相容」即可。
+- 評分要點：Diraq、Quantum Motion、Silicon Quantum Computing 或 Intel；與 CMOS 製程相容
 - 提示：Diraq 已進入 DARPA QBI 的最後階段。
 - 出處：[S6][S10]
