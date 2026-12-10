@@ -2,7 +2,7 @@
 id: stats-ml-people
 topic: 統計與 ML 陷阱
 status: 待審
-updated: 2026-12-10.v3
+updated: 2026-12-10.v4
 sources:
   - id: S1
     type: 網站
@@ -77,7 +77,7 @@ sources:
 
 | 人物 | 為什麼值得認識 |
 |---|---|
-| Arvind Narayanan（普林斯頓）與 Sayash Kapoor（論文發表時在普林斯頓，2026 年起任加州大學柏克萊分校資訊學院助理教授） | 系統性整理 ML 研究中的 8 類資料洩漏，提出模型資訊表。[S5][S11] |
+| Arvind Narayanan（普林斯頓）與 Sayash Kapoor（論文發表時在普林斯頓，已獲聘為加州大學柏克萊分校資訊學院助理教授，2027 年 7 月到任） | 系統性整理 ML 研究中的 8 類資料洩漏，提出模型資訊表。[S5][S11] |
 | Robert Geirhos 等 | 提出「捷徑學習」這個統一框架。[S8] |
 
 ## 人物與機構
@@ -88,7 +88,7 @@ sources:
 
 ### Q1（層級 1）
 - 問題：如果你想追蹤「研究可不可信」這個議題，有哪個機構和哪位學者值得關注？
-- 參考答案：例如開放科學中心（Brian Nosek）、John Ioannidis；ML 方面可以關注 Narayanan（普林斯頓）與 Kapoor（現於柏克萊）。
+- 參考答案：例如開放科學中心（Brian Nosek）、John Ioannidis；ML 方面可以關注 Narayanan（普林斯頓）與 Kapoor（已獲聘柏克萊，2027 年 7 月到任）。
 - 評分要點：開放科學中心（Brian Nosek）；John Ioannidis；Narayanan 與 Kapoor
 - 提示：開放科學中心也替全球興盛研究託管公開資料，和幸福感主題連得起來。
 - 出處：[S1][S2][S5][S10][S11]

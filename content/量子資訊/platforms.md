@@ -2,7 +2,7 @@
 id: quantum-platforms
 topic: 量子資訊
 status: 待審
-updated: 2026-12-10.v2
+updated: 2026-12-10.v3
 sources:
   - id: S1
     type: 筆記
@@ -53,8 +53,8 @@ sources:
 - **中性原子的邏輯處理器**：2023 年 12 月，哈佛 Lukin 團隊與 MIT、QuEra 在 *Nature* 發表可編碼最多 48 個邏輯量子位元的處理器，使用銣原子陣列。[S6]
 - **離子路線的整併**：IonQ 於 2025 年 9 月完成併購英國的 Oxford Ionics。[S5]
 - **拓撲路線的起伏**：
-  - 2018 年 Delft 的 Kouwenhoven 團隊在 *Nature* 發表「量子化 Majorana 電導」，2021 年因資料處理未揭露、排除了矛盾數據而撤稿，作者承認「科學嚴謹度不足」。[S4]
-  - 2026 年 6 月，Microsoft 發布 Majorana 2：把超導體從鋁換成鉛，拓撲能隙約 70 µeV（先前約 30 µeV），奇偶壽命從先前的約 1–12 毫秒提升到 20 秒以上；Microsoft 把可擴展量子電腦目標提前到 2029 年。但報導指出尚未展示編織或邏輯閘，技術論文也還沒經過同儕審查。[S3]
+  - 2018 年 Delft 的 Kouwenhoven 團隊在 *Nature* 發表「量子化 Majorana 電導」，2021 年撤稿。作者承認的是未說明的電荷跳動修正與圖軸標錯，並表示「科學嚴謹度不足」；「排除了矛盾數據」則是 Frolov 與 Mourik 的指控。[S4]
+  - 2026 年 6 月，Microsoft 發布 Majorana 2：把超導體從鋁換成鉛，拓撲能隙約 70 µeV（先前約 30 µeV），奇偶壽命從先前的約 1–12 毫秒提升到 20 秒以上；Microsoft 把可擴展量子電腦目標提前到 2029 年。報導指出這仍是原型結構，更複雜的糾錯操作是之後的工作，技術論文也還沒經過同儕審查。[S3]
 - **DARPA 量子基準計畫（QBI）**：目標是判斷 2033 年前能否做出「運算價值超過成本」的實用規模量子電腦。截至 2026 年 10 月 8 日，進入最後的 Stage C 的有 Atom Computing、Diraq、IBM、IonQ、Microsoft、PsiQuantum；Stage B 有 Nord Quantique、Photonic、Quantinuum、Quantum Motion、QuEra、Silicon Quantum Computing、Xanadu。[S2] 這份名單是目前判斷各路線可信度的重要外部參考。
 
 ### 4. 讀保真度數字的陷阱 [S1]
@@ -85,7 +85,7 @@ sources:
 
 ### Q2（層級 1）
 - 問題：拓撲量子位元的賣點是什麼？為什麼它也是爭議最大的路線？
-- 參考答案：資訊非局域地存在一對分開的 Majorana 之間，局部雜訊難以破壞，錯誤率理論上可以很低。爭議在於 Majorana 的實驗訊號難以和其他現象區分，2018 年的關鍵論文還在 2021 年撤稿；2026 年的 Majorana 2 也尚未展示邏輯閘。
+- 參考答案：資訊非局域地存在一對分開的 Majorana 之間，局部雜訊難以破壞，錯誤率理論上可以很低。爭議在於 Majorana 的實驗訊號難以和其他現象區分，2018 年的關鍵論文還在 2021 年撤稿；2026 年的 Majorana 2 仍是原型，技術論文尚未經同儕審查。
 - 評分要點：資訊非局域儲存、理論上硬體層級抗雜訊；Majorana 實驗證據仍有爭議
 - 提示：Majorana 2 的進步是工程面的（奇偶壽命變長），不是證明 Majorana 存在。
 - 出處：[S1][S3][S4]
