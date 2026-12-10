@@ -84,6 +84,17 @@ a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thicknes
   clip-path: inset(50%); white-space: nowrap;
 }
 
+strong { font-weight: 650; }
+code { font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 5px; background: var(--ground-2); }
+.cite {
+  font-size: 0.75em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.15em;
+  margin-left: 0.15em;
+  white-space: nowrap;
+}
+
 /* ---------- 頂列 ---------- */
 
 .bar {

@@ -1,6 +1,6 @@
 import { DEFAULTS, MAX_SET_SIZE, PATHS } from './config.js';
 import { loadPublishedCards } from './content.js';
-import { assess } from './grader.js';
+import { assess, coverage } from './grader.js';
 import { pickSet, stateOf, afterAnswer, later } from './scheduler.js';
 import * as store from './store.js';
 import { icon } from './icons.js';
@@ -19,6 +19,14 @@ const app = {
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** 內容裡只允許少量行內 Markdown：**粗體**、*斜體*、`程式碼`、[S1] 出處標記。先跳脫再替換，不接受 HTML。 */
+const md = (s) =>
+  esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/((?:\[S\d+\])+)/g, (m) => `<span class="cite">${m.replace(/[\[\]]/g, ' ').trim().replace(/\s+/g, '・')}</span>`);
 
 function settings() {
   const s = { ...DEFAULTS, ...store.load().settings };
@@ -175,13 +183,25 @@ function renderCard() {
   renderQuestion();
 }
 
+/** 先讀模式只給一小段：從內容項目的重點裡挑和這張卡片最相關的兩條 */
+function readingFor(c, max = 2) {
+  const target = `${c.question} ${c.answer}`;
+  return (c.keyPoints || [])
+    .map((p, i) => ({ p, i, score: coverage(p, target) + ((p.match(/S\d+/g) || []).some((s) => c.cite?.includes(s)) ? 0.05 : 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, max)
+    .sort((a, b) => a.i - b.i)
+    .map((x) => x.p);
+}
+
 function renderRead() {
   const c = card();
+  const points = readingFor(c);
   backBar('離開', c.topic);
   show(
     `<article class="pane">
       <h1 class="read-title">先讀一小段</h1>
-      <ul class="points">${c.keyPoints.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      <ul class="points">${points.map((p) => `<li>${md(p)}</li>`).join('')}</ul>
       ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
       <div class="actions"><button class="primary" data-act="to-question">${icon.arrow()}<span>讀好了，問我吧</span></button></div>
     </article>`,
@@ -194,7 +214,7 @@ function renderQuestion() {
   backBar('離開', c.topic);
   show(
     `<article class="pane">
-      <h1 class="question" id="q">${esc(c.question)}</h1>
+      <h1 class="question" id="q">${md(c.question)}</h1>
       ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
       <form class="answer-form" data-form="answer">
         <label class="sr-only" for="answer">你的回答</label>
@@ -246,7 +266,7 @@ function rightBlock(c, r, answer) {
   if (!r.got.length) {
     return `${yours}<p>下面這幾點，對照看看你是不是用別的說法講到了同一件事，是的話按「我有答到」。</p>`;
   }
-  return `${yours}<ul class="got">${r.got.map((i) => `<li>${icon.check()}<span>${esc(c.rubric[i])}</span></li>`).join('')}</ul>`;
+  return `${yours}<ul class="got">${r.got.map((i) => `<li>${icon.check()}<span>${md(c.rubric[i])}</span></li>`).join('')}</ul>`;
 }
 
 function renderFeedback(animate) {
@@ -260,7 +280,7 @@ function renderFeedback(animate) {
   const missing = r.missing.length
     ? `<ul class="missing">${r.missing
         .map(
-          (i) => `<li><span>${esc(c.rubric[i])}</span>${
+          (i) => `<li><span>${md(c.rubric[i])}</span>${
             r.unsure ? '' : `<button class="text-btn" data-got="${i}">我有答到</button>`
           }</li>`
         )
@@ -271,7 +291,7 @@ function renderFeedback(animate) {
     .join('');
   show(
     `<article class="pane feedback ${animate ? 'enter' : ''}">
-      <p class="asked">${esc(c.question)}</p>
+      <p class="asked">${md(c.question)}</p>
       <section class="fb fb-right" aria-labelledby="h-right">
         <h2 id="h-right">${r.unsure ? '先停在這裡也可以' : r.got.length ? '你答對的部分' : '你寫下的版本'}</h2>
         ${rightBlock(c, r, sess.answer)}
@@ -281,11 +301,11 @@ function renderFeedback(animate) {
         ${missing}
         <details class="reference" ${r.unsure ? 'open' : ''}>
           <summary>參考答案</summary>
-          <p>${esc(c.answer)}</p>
+          <p>${md(c.answer)}</p>
           ${sources ? `<ul class="sources" aria-label="出處">${sources}</ul>` : ''}
         </details>
       </section>
-      ${c.tip ? `<section class="fb fb-tip" aria-labelledby="h-tip"><h2 id="h-tip">小提示</h2><p>${esc(c.tip)}</p></section>` : ''}
+      ${c.tip ? `<section class="fb fb-tip" aria-labelledby="h-tip"><h2 id="h-tip">小提示</h2><p>${md(c.tip)}</p></section>` : ''}
       <section class="fb fb-layer" aria-labelledby="h-layer">
         <h2 id="h-layer">這張在第 ${c.level} 層</h2>
         ${strata(c.level, { animate })}

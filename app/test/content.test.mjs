@@ -49,7 +49,7 @@ test('parsePublish 讀表格、略過表頭與分隔列、取出連結目標', (
 
 （目前沒有內容）`;
   assert.deepEqual(parsePublish(md), [
-    { id: 'sample-item', contentPath: 'content/測試/sample.md', reviewPath: 'review/sample-item.md', date: '2026-12-11' },
+    { id: 'sample-item', version: null, contentPath: 'content/測試/sample.md', reviewPath: 'review/sample-item.md', date: '2026-12-11' },
   ]);
   assert.deepEqual(parsePublish('| 內容 id | 內容檔 | 查核紀錄 | 登記日期 |\n|---|---|---|---|'), []);
 });
@@ -69,6 +69,32 @@ test('parseContentItem 轉出卡片', () => {
   assert.equal(b.answer, '參考答案二，接續的一行。');
   assert.deepEqual(b.rubric, ['第一點', '第二點']);
   assert.equal(b.sources.length, 2);
+});
+
+test('parsePublish 依表頭名稱取欄，支援內容版本欄與不同欄序', () => {
+  const md = `登記條件說明。
+
+| 內容 id | 內容版本 | 內容檔 | 查核紀錄 | 登記日期 |
+|---|---|---|---|---|
+| wellbeing-history | 2026-12-10.v2 | content/幸福感/history.md | review/wellbeing-history.md | 2026-12-10 |
+| ml-eval-pitfalls | 2026-12-10 | content/統計與ML陷阱/eval-pitfalls.md | review/ml-eval-pitfalls.md | 2026-12-10 |
+`;
+  const rows = parsePublish(md);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], {
+    id: 'wellbeing-history', version: '2026-12-10.v2',
+    contentPath: 'content/幸福感/history.md', reviewPath: 'review/wellbeing-history.md', date: '2026-12-10',
+  });
+  assert.equal(rows[1].version, '2026-12-10');
+  const swapped = parsePublish('| 查核紀錄 | 內容 id | 內容檔 |\n|:--|:--|:--|\n| review/a.md | a | content/a.md |');
+  assert.deepEqual(swapped, [{ id: 'a', version: null, contentPath: 'content/a.md', reviewPath: 'review/a.md', date: '' }]);
+});
+
+test('reviewMatches 以完整字串比對版本', () => {
+  const r = (v, d) => `---\ncontent_updated: ${d}\nverdict: ${v}\n---\n`;
+  assert.equal(reviewMatches(r('通過', '2026-12-10.v2'), '2026-12-10.v2'), true);
+  assert.equal(reviewMatches(r('通過', '2026-12-10.v1'), '2026-12-10.v2'), false);
+  assert.equal(reviewMatches(r('通過', '2026-12-10'), '2026-12-10.v2'), false);
 });
 
 test('reviewMatches 要求通過且版本相同', () => {

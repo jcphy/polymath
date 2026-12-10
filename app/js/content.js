@@ -2,23 +2,41 @@
 // 卡片物件的形狀見 app/schema/card.schema.json。
 // 這個檔案不碰 DOM，可以在 Node 裡測試。
 
-/** 解析 PUBLISH.md 的表格，回傳 [{ id, contentPath, reviewPath, date }] */
+/**
+ * 解析 PUBLISH.md 的表格，依「表頭名稱」找欄位，不依位置。
+ * 回傳 [{ id, version, contentPath, reviewPath, date }]；沒有「內容版本」欄時 version 為 null。
+ */
 export function parsePublish(md) {
+  const COLS = { id: '內容 id', version: '內容版本', contentPath: '內容檔', reviewPath: '查核紀錄', date: '登記日期' };
   const rows = [];
+  let index = null; // 欄位名稱 -> 位置
   for (const line of md.split(/\r?\n/)) {
     const t = line.trim();
-    if (!t.startsWith('|')) continue;
+    if (!t.startsWith('|')) {
+      index = null; // 表格結束
+      continue;
+    }
     const cells = t.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
-    if (cells.length < 3) continue;
-    if (/^:?-{2,}/.test(cells[0])) continue; // 分隔列
-    if (cells[0] === '內容 id') continue; // 表頭
-    const id = stripCode(cells[0]);
+    if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue; // 分隔列
+    if (!index) {
+      const norm = (c) => stripCode(c).replace(/\s+/g, ' ');
+      const found = {};
+      for (const [key, name] of Object.entries(COLS)) {
+        const i = cells.findIndex((c) => norm(c) === name);
+        if (i >= 0) found[key] = i;
+      }
+      if (found.id !== undefined && found.contentPath !== undefined && found.reviewPath !== undefined) index = found;
+      continue;
+    }
+    const get = (key) => (index[key] === undefined ? '' : cells[index[key]] || '');
+    const id = stripCode(get('id'));
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) continue;
     rows.push({
       id,
-      contentPath: linkTarget(cells[1]),
-      reviewPath: linkTarget(cells[2]),
-      date: cells[3] || '',
+      version: index.version === undefined ? null : stripCode(get('version')),
+      contentPath: linkTarget(get('contentPath')),
+      reviewPath: linkTarget(get('reviewPath')),
+      date: stripCode(get('date')),
     });
   }
   return rows;
@@ -181,7 +199,7 @@ export function parseContentItem(md, fallbackId) {
     .filter((c) => c.question && c.answer);
 }
 
-/** 查核紀錄必須「通過」，且查核時的版本等於目前內容版本 */
+/** 查核紀錄必須「通過」，且查核時的版本與目前內容版本完全相同（字串比對，含 .vN） */
 export function reviewMatches(reviewMd, contentUpdated) {
   const { meta } = splitFrontmatter(reviewMd);
   return meta.verdict === '通過' && String(meta.content_updated) === String(contentUpdated);
@@ -203,6 +221,8 @@ export async function loadPublishedCards(paths, fetchText) {
       const { meta } = splitFrontmatter(md);
       const review = await fetchText(paths.root + row.reviewPath);
       if (meta.id && meta.id !== row.id) throw new Error('id 不一致');
+      // 版本一律以完整字串比對（例如 2026-12-10.v2；舊資料可能只有日期）
+      if (row.version !== null && row.version !== String(meta.updated)) throw new Error(`登記版本 ${row.version} 不等於內容檔 ${meta.updated}`);
       if (!reviewMatches(review, meta.updated)) throw new Error('查核紀錄不是目前版本的「通過」');
       cards.push(...parseContentItem(md, row.id));
     } catch (e) {
