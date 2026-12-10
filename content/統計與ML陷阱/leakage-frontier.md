@@ -2,7 +2,7 @@
 id: ml-leakage-frontier
 topic: 統計與 ML 陷阱
 status: 待審
-updated: 2026-12-10.v3
+updated: 2026-12-10.v4
 sources:
   - id: S1
     type: 論文
@@ -63,7 +63,7 @@ sources:
 
 ## 人物與機構
 
-- Arvind Narayanan（普林斯頓大學）與 Sayash Kapoor（論文發表時在普林斯頓，現為加州大學柏克萊分校資訊學院助理教授）：資料洩漏與 ML 再現性研究；兩人也合著《AI Snake Oil》（Princeton University Press, 2024）。[S1][S6][S7]
+- Arvind Narayanan（普林斯頓大學）與 Sayash Kapoor（論文發表時在普林斯頓，已獲聘為加州大學柏克萊分校資訊學院助理教授，2027 年 7 月到任）：資料洩漏與 ML 再現性研究；兩人也合著《AI Snake Oil》（Princeton University Press, 2024）。[S1][S6][S7]
 - Eric Oermann 等（西奈山伊坎醫學院）；第一作者 John Zech 屬 California Pacific Medical Center：跨院泛化研究。[S2]
 - Robert Geirhos、Felix Wichmann、Matthias Bethge（德國圖賓根大學）：捷徑學習。[S3]（所屬單位依 arXiv 與圖賓根大學典藏頁，未另行查證現職。）
 - Craig Bennett：死鮭魚示範。[S4]
