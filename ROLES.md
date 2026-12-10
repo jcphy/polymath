@@ -17,6 +17,7 @@
   - **人物與機構**：值得認識的學者、團隊、公司，各附一句「為什麼值得認識」。
 - 每個內容項目必須列出來源（見下方格式），每個關鍵說法都要能對應到某個來源。
 - 把內容拆成卡片：問題、參考答案、評分要點、一則提示或冷知識、理解層級（1 大架構／2 知道去哪查／3 細節）。
+- 每次修改內容檔都要更新 `updated`，格式為 `日期.v版本`（例如 `2026-12-10.v2`）；換日從 v1 重新算。
 - 寫完把 `status` 改為 `待審`，並開一張交接單給事實查核。
 - **不能**自己標「通過」，也不能寫 `review/`。
 
@@ -29,7 +30,7 @@
 id: positive-psych-measurement   # 全專案唯一，英文小寫加連字號
 topic: 正向心理學
 status: 草稿                       # 草稿 | 待審 | 修訂中
-updated: 2026-12-10
+updated: 2026-12-10.v1            # 日期.v版本；每次修改都要更新，同一天再改就遞增 v2、v3…
 sources:
   - id: S1
     type: 論文                     # 論文 | 書 | 筆記 | 網站 | 訪談
@@ -80,7 +81,7 @@ sources:
 ```markdown
 ---
 content_id: positive-psych-measurement
-content_updated: 2026-12-10      # 查核時內容檔的 updated，內容一改就要重審
+content_updated: 2026-12-10.v1   # 查核時內容檔的 updated（含版本號），內容一改就要重審
 verdict: 通過                     # 通過 | 退回
 reviewed: 2026-12-11
 ---
@@ -97,7 +98,7 @@ reviewed: 2026-12-11
 
 - 擁有根目錄所有檔案：`README.md`、`ROLES.md`、`HANDOFF.md`、`PUBLISH.md` 及設定檔。
 - 決定下一個主題與優先順序，分派工作，追蹤 `handoffs/` 裡未結案的交接單。
-- 發布把關：只有當 `review/<id>.md` 的總判定為「通過」，且 `content_updated` 等於內容檔目前的 `updated`，才把該項目登記到 `PUBLISH.md`。
+- 發布把關：只有當 `review/<id>.md` 的總判定為「通過」，且 `content_updated` 與內容檔目前的 `updated` 完全相同（日期與版本號都要一致），才把該項目登記到 `PUBLISH.md`。
 - 內容改版後，先從 `PUBLISH.md` 移除，等重審通過再登記。
 - 合併各角色的分支、處理衝突、推上 GitHub。合併前確認每個 commit 只動到該角色自己的目錄。
 - 角色間意見不同時由總協調裁定，必要時問使用者。
