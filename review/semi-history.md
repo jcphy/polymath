@@ -1,9 +1,9 @@
 ---
 content_id: semi-history
-content_updated: 2026-12-10.v2
+content_updated: 2026-12-10.v3
 reviewed: 2026-12-10
-reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs（半導體內容自 ce518be 起只有評分要點一行有改）
-verdict: 退回
+reviewed_commit: d55a63f   # 內容分支 claude/project-thread-ncu4qs
+verdict: 通過
 ---
 
 | # | 說法 | 判定 | 查證來源 | 備註 |
@@ -29,3 +29,16 @@ verdict: 退回
 
 - #15：Q2 加上台積電年報作為出處（建議 citation：TSMC, 2024 Annual Report, p.19；url 如上）。
 - 可選：#4 可以拿掉「本檔未從原文逐字確認」的註記，改引原文 Table I。
+
+---
+
+## 重審（v3，2026-12-10，內容 commit d55a63f）
+
+以 `git diff 67dc578 d55a63f` 確認只改了下列條目；其餘沿用原判定。
+
+| # | v3 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #15 | Q2 出處加上台積電 2024 年報（S8） | 通過 | https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page19.html | |
+| #4 | Dennard 解除不確定，改註「原文 Table I 功率密度縮放因子為 1」 | 通過 | Dennard 1974 原文 | |
+
+**v3 總判定：通過。**

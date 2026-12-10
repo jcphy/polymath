@@ -1,9 +1,9 @@
 ---
 content_id: semi-people
-content_updated: 2026-12-10.v2
+content_updated: 2026-12-10.v3
 reviewed: 2026-12-10
-reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs（半導體內容自 ce518be 起只有評分要點一行有改）
-verdict: 退回
+reviewed_commit: d55a63f   # 內容分支 claude/project-thread-ncu4qs
+verdict: 通過
 ---
 
 人物與機構多與 history、frontier、mram 重疊，已在該三份紀錄逐條核對，這裡只列本檔的說法。
@@ -26,3 +26,15 @@ verdict: 退回
 ## 要改的地方
 
 - #11：Q5 參考答案的「寫入約 10 ns」改為「速度可達 10 ns」，與 mram.md 同步。
+
+---
+
+## 重審（v3，2026-12-10，內容 commit d55a63f）
+
+以 `git diff 67dc578 d55a63f` 確認只改了下列條目；其餘沿用原判定。
+
+| # | v3 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #11 | Q5「速度可達 10 ns」 | 通過 | ITRI 新聞稿 | 與 mram.md 同步 |
+
+**v3 總判定：通過。**

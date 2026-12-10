@@ -1,9 +1,9 @@
 ---
 content_id: semi-mram
-content_updated: 2026-12-10.v2
+content_updated: 2026-12-10.v3
 reviewed: 2026-12-10
-reviewed_commit: 67dc578   # 內容分支 claude/project-thread-ncu4qs（半導體內容自 ce518be 起只有評分要點一行有改）
-verdict: 退回
+reviewed_commit: d55a63f   # 內容分支 claude/project-thread-ncu4qs
+verdict: 通過
 ---
 
 | # | 說法 | 判定 | 查證來源 | 備註 |
@@ -30,3 +30,16 @@ verdict: 退回
 
 - #9：2019 年 PMA 的「約 100%」改成相對於未優化結構，並說它遠高於 Ta 基結構。
 - #13：工研院新聞稿的 10 ns 寫成「運作速度可達 10 ns」，不要寫「寫入」。
+
+---
+
+## 重審（v3，2026-12-10，內容 commit d55a63f）
+
+以 `git diff 67dc578 d55a63f` 確認只改了下列條目；其餘沿用原判定。
+
+| # | v3 的處理 | 判定 | 查證來源 | 備註 |
+|---|---|---|---|---|
+| #9 | 「PMA 提升約 100%，遠高於 Ta 基結構」 | 通過 | 台積電研究頁 2019 摘要 | |
+| #13 | 「單元速度可達 10 ns」 | 通過 | ITRI 新聞稿 | |
+
+**v3 總判定：通過。**
