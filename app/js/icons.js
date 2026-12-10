@@ -10,5 +10,6 @@ export const icon = {
   plus: () => wrap('<path d="M12 6v12M6 12h12"/>'),
   clock: () => wrap('<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.8 1.8"/>'),
   bookmark: () => wrap('<path d="M7 4.5h10v15l-5-3.6-5 3.6z"/>'),
+  mic: () => wrap('<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>'),
   arrow: () => wrap('<path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>'),
 };

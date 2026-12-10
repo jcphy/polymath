@@ -1,9 +1,9 @@
 // App 外殼先用快取（離線可開），內容與發布清單先走網路、失敗才用快取。
-const VERSION = 'polymath-v1';
+const VERSION = 'polymath-v2';
 const SHELL = [
   './', './index.html', './style.css', './manifest.webmanifest', './icon.svg',
   './js/app.js', './js/config.js', './js/content.js', './js/grader.js',
-  './js/scheduler.js', './js/store.js', './js/icons.js', './demo/cards.json',
+  './js/scheduler.js', './js/store.js', './js/icons.js', './js/llm.js', './demo/cards.json',
 ];
 
 self.addEventListener('install', (e) => {
