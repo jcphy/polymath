@@ -1,0 +1,474 @@
+import { DEFAULTS, MAX_SET_SIZE, PATHS } from './config.js';
+import { loadPublishedCards } from './content.js';
+import { assess } from './grader.js';
+import { pickSet, stateOf, afterAnswer, later } from './scheduler.js';
+import * as store from './store.js';
+import { icon } from './icons.js';
+
+const LAYER_NAMES = { 1: '講得出大架構', 2: '知道去哪查、怎麼拆', 3: '細節' };
+
+const view = document.getElementById('view');
+const bar = document.getElementById('bar');
+
+const app = {
+  cards: [],
+  demo: false,
+  loadNote: '',
+  session: null, // { set, i, phase, answer, result }
+};
+
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function settings() {
+  const s = { ...DEFAULTS, ...store.load().settings };
+  s.setSize = Math.max(1, Math.min(MAX_SET_SIZE, Number(s.setSize) || MAX_SET_SIZE));
+  return s;
+}
+
+function topics() {
+  const seen = new Map();
+  for (const c of app.cards) seen.set(c.topic, (seen.get(c.topic) || []).concat(c));
+  return seen;
+}
+
+function currentCards() {
+  const t = store.load().topic;
+  const list = t ? app.cards.filter((c) => c.topic === t) : app.cards;
+  return list.length ? list : app.cards;
+}
+
+/* ---------- 載入 ---------- */
+
+async function fetchText(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return r.text();
+}
+
+async function boot() {
+  renderLoading();
+  const { cards, skipped, error } = await loadPublishedCards(PATHS, fetchText);
+  if (skipped.length) console.warn('[polymath] 略過的內容項目', skipped);
+  app.cards = cards;
+  app.demo = false;
+  if (!cards.length && settings().showDemoWhenEmpty) {
+    try {
+      app.cards = JSON.parse(await fetchText(PATHS.demo));
+      app.demo = true;
+    } catch {
+      app.cards = [];
+    }
+  }
+  if (error) app.loadNote = '讀不到發布清單，可能是用檔案直接開啟。請從 repo 根目錄啟動本機伺服器。';
+  const t = store.load().topic;
+  if (t && !app.cards.some((c) => c.topic === t)) store.update((s) => (s.topic = null));
+  renderHome();
+}
+
+/* ---------- 共用 ---------- */
+
+function setBar(html) {
+  bar.innerHTML = html;
+}
+
+function homeBar() {
+  setBar(`
+    <span class="wordmark">Polymath</span>
+    <nav class="bar-actions" aria-label="其他頁面">
+      <button class="icon-btn" data-go="topics" aria-label="主題">${icon.strata()}<span>主題</span></button>
+      <button class="icon-btn" data-go="settings" aria-label="設定">${icon.sliders()}<span>設定</span></button>
+    </nav>`);
+}
+
+function backBar(label = '回首頁', title = '') {
+  setBar(`
+    <button class="icon-btn back" data-go="home">${icon.back()}<span>${label}</span></button>
+    ${title ? `<span class="bar-title">${esc(title)}</span>` : ''}`);
+}
+
+function show(html, focusSel) {
+  view.innerHTML = html;
+  view.scrollTop = 0;
+  window.scrollTo(0, 0);
+  const f = focusSel && view.querySelector(focusSel);
+  if (f) f.focus({ preventScroll: true });
+}
+
+/** 地層圖：三層由下往上，標出這張卡片在哪一層 */
+function strata(level, { animate = false } = {}) {
+  const rows = [3, 2, 1]
+    .map(
+      (n) => `<div class="stratum ${n === level ? 'is-here' : ''} ${animate && n === level ? 'reveal' : ''}" data-layer="${n}">
+        <span class="stratum-num">${n}</span><span class="stratum-name">${LAYER_NAMES[n]}</span>
+      </div>`
+    )
+    .join('');
+  return `<div class="strata" role="img" aria-label="第 ${level} 層：${LAYER_NAMES[level]}">${rows}</div>`;
+}
+
+function demoNote() {
+  if (!app.demo) return '';
+  return `<p class="demo-note"><strong>示範卡片</strong>目前還沒有查核通過的內容。這幾張只在介紹 App 怎麼用，不是要記住的知識。</p>`;
+}
+
+/* ---------- 首頁 ---------- */
+
+function renderLoading() {
+  homeBar();
+  show(`<section class="home"><div class="skeleton" aria-hidden="true"></div><p class="sr-only">載入中</p></section>`);
+}
+
+function renderHome(note = '') {
+  app.session = null;
+  homeBar();
+  const tmap = topics();
+  const current = store.load().topic;
+  if (!app.cards.length) {
+    show(`<section class="home">
+      <h1 class="home-title">還沒有卡片</h1>
+      <p class="lede">內容查核通過、登記到發布清單之後，就會出現在這裡。不急，也不會因為空著而累積任何東西。</p>
+      ${app.loadNote ? `<p class="quiet">${esc(app.loadNote)}</p>` : ''}
+    </section>`);
+    return;
+  }
+  const chips =
+    tmap.size > 1
+      ? `<div class="chips" role="radiogroup" aria-label="主題">
+          <button class="chip" role="radio" aria-checked="${!current}" data-topic="">全部</button>
+          ${[...tmap.keys()]
+            .map((t) => `<button class="chip" role="radio" aria-checked="${current === t}" data-topic="${esc(t)}">${esc(t)}</button>`)
+            .join('')}
+        </div>`
+      : `<p class="topic-single">${esc([...tmap.keys()][0])}</p>`;
+  show(`<section class="home">
+    ${note ? `<p class="after-note" role="status">${esc(note)}</p>` : ''}
+    <h1 class="home-title">搞懂一點點</h1>
+    ${chips}
+    <button class="primary big" data-act="start">${icon.plus()}<span>來一小組</span></button>
+    <p class="quiet">一兩分鐘。隨時可以離開。</p>
+    ${demoNote()}
+    ${app.loadNote ? `<p class="quiet">${esc(app.loadNote)}</p>` : ''}
+  </section>`);
+}
+
+/* ---------- 一小組 ---------- */
+
+function startSet() {
+  const s = settings();
+  const set = pickSet(currentCards(), store.load(), s.setSize);
+  if (!set.length) return renderHome();
+  app.session = { set, i: 0, mode: s.mode };
+  renderCard();
+}
+
+function card() {
+  return app.session.set[app.session.i];
+}
+
+function renderCard() {
+  const c = card();
+  const sess = app.session;
+  sess.answer = '';
+  sess.result = null;
+  if (sess.mode === 'read-first' && c.keyPoints?.length) return renderRead();
+  renderQuestion();
+}
+
+function renderRead() {
+  const c = card();
+  backBar('離開', c.topic);
+  show(
+    `<article class="pane">
+      <h1 class="read-title">先讀一小段</h1>
+      <ul class="points">${c.keyPoints.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
+      <div class="actions"><button class="primary" data-act="to-question">${icon.arrow()}<span>讀好了，問我吧</span></button></div>
+    </article>`,
+    '[data-act="to-question"]'
+  );
+}
+
+function renderQuestion() {
+  const c = card();
+  backBar('離開', c.topic);
+  show(
+    `<article class="pane">
+      <h1 class="question" id="q">${esc(c.question)}</h1>
+      ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
+      <form class="answer-form" data-form="answer">
+        <label class="sr-only" for="answer">你的回答</label>
+        <textarea id="answer" name="answer" rows="5" aria-describedby="q" placeholder="用自己的話寫，幾個關鍵字也可以。"></textarea>
+        <div class="actions">
+          <button type="submit" class="primary" data-act="submit">${icon.arrow()}<span>看回饋</span></button>
+          <button type="button" class="secondary" data-act="unsure">我不確定</button>
+        </div>
+        <p class="hint-keys">⌘ / Ctrl + Enter 送出</p>
+      </form>
+    </article>`,
+    '#answer'
+  );
+}
+
+function submit(unsure) {
+  const c = card();
+  const answer = unsure ? '' : (view.querySelector('#answer')?.value || '').trim();
+  const result = assess(c, answer, { unsure });
+  app.session.answer = answer;
+  app.session.result = result;
+  store.addAttempt({ cardId: c.id, at: Date.now(), answer, unsure: result.unsure, got: result.got, missing: result.missing });
+  app.session.prevState = stateOf(store.load(), c.id);
+  store.update((s) => (s.cardState[c.id] = afterAnswer(app.session.prevState, result)));
+  renderFeedback(true);
+}
+
+function moveToGot(idx) {
+  const r = app.session.result;
+  r.missing = r.missing.filter((i) => i !== idx);
+  r.got = [...r.got, idx].sort((a, b) => a - b);
+  r.unsure = false;
+  const c = card();
+  // 使用者自己判斷有答到：用修正後的結果重算這張卡片的狀態
+  store.update((s) => {
+    const now = stateOf(s, c.id);
+    let next = { ...afterAnswer(app.session.prevState, r), deepen: now.deepen };
+    if (app.session.laterFor === c.id) next = { ...later(next), prevDue: next.due };
+    s.cardState[c.id] = next;
+  });
+  renderFeedback(false);
+}
+
+function rightBlock(c, r, answer) {
+  if (r.unsure) {
+    return `<p>你選了「不確定」。這是有用的訊號：這張卡片會早一點再回來，下面直接把完整的樣子攤開。</p>`;
+  }
+  const yours = `<blockquote class="yours">${esc(answer)}</blockquote>`;
+  if (!r.got.length) {
+    return `${yours}<p>下面這幾點，對照看看你是不是用別的說法講到了同一件事，是的話按「我有答到」。</p>`;
+  }
+  return `${yours}<ul class="got">${r.got.map((i) => `<li>${icon.check()}<span>${esc(c.rubric[i])}</span></li>`).join('')}</ul>`;
+}
+
+function renderFeedback(animate) {
+  const c = card();
+  const sess = app.session;
+  const r = sess.result;
+  const st = stateOf(store.load(), c.id);
+  const last = sess.i >= sess.set.length - 1;
+  const laterOn = sess.laterFor === c.id;
+  backBar('離開', c.topic);
+  const missing = r.missing.length
+    ? `<ul class="missing">${r.missing
+        .map(
+          (i) => `<li><span>${esc(c.rubric[i])}</span>${
+            r.unsure ? '' : `<button class="text-btn" data-got="${i}">我有答到</button>`
+          }</li>`
+        )
+        .join('')}</ul>`
+    : `<p>要點都講到了。</p>`;
+  const sources = (c.sources || [])
+    .map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.citation)}</a>` : esc(s.citation)}</li>`)
+    .join('');
+  show(
+    `<article class="pane feedback ${animate ? 'enter' : ''}">
+      <p class="asked">${esc(c.question)}</p>
+      <section class="fb fb-right" aria-labelledby="h-right">
+        <h2 id="h-right">${r.unsure ? '先停在這裡也可以' : r.got.length ? '你答對的部分' : '你寫下的版本'}</h2>
+        ${rightBlock(c, r, sess.answer)}
+      </section>
+      <section class="fb fb-missing" aria-labelledby="h-missing">
+        <h2 id="h-missing">${r.unsure ? '完整的樣子' : '補上缺的部分'}</h2>
+        ${missing}
+        <details class="reference" ${r.unsure ? 'open' : ''}>
+          <summary>參考答案</summary>
+          <p>${esc(c.answer)}</p>
+          ${sources ? `<ul class="sources" aria-label="出處">${sources}</ul>` : ''}
+        </details>
+      </section>
+      ${c.tip ? `<section class="fb fb-tip" aria-labelledby="h-tip"><h2 id="h-tip">小提示</h2><p>${esc(c.tip)}</p></section>` : ''}
+      <section class="fb fb-layer" aria-labelledby="h-layer">
+        <h2 id="h-layer">這張在第 ${c.level} 層</h2>
+        ${strata(c.level, { animate })}
+        ${c.level <= 2 && st.status === 'got' ? '<p class="quiet">前兩層就算搞懂了一格。</p>' : ''}
+      </section>
+      ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
+      <div class="actions fb-actions">
+        <button class="primary" data-act="next">${icon.arrow()}<span>${last ? '結束' : '下一張'}</span></button>
+        <button class="toggle" aria-pressed="${laterOn}" data-act="later">${icon.clock()}<span>之後再看</span></button>
+        <button class="toggle" aria-pressed="${!!st.deepen}" data-act="deepen">${icon.bookmark()}<span>這張我想深入</span></button>
+      </div>
+    </article>`,
+    animate ? '#h-right' : null
+  );
+}
+
+function next() {
+  const sess = app.session;
+  if (sess.i >= sess.set.length - 1) return renderHome('這組玩完了。想再來一組也可以，離開也可以。');
+  sess.i++;
+  renderCard();
+}
+
+/* ---------- 主題頁 ---------- */
+
+function renderTopics() {
+  backBar('回首頁');
+  const s = store.load();
+  const blocks = [...topics()]
+    .map(([name, cards]) => {
+      const layers = [3, 2, 1]
+        .map((n) => {
+          const inLayer = cards.filter((c) => c.level === n);
+          const cells = inLayer
+            .map((c) => {
+              const st = stateOf(s, c.id).status;
+              const label = st === 'got' ? '搞懂了' : st === 'touched' ? '碰過' : '還沒碰過';
+              return `<span class="cell ${st}" title="${esc(c.question)}（${label}）"></span>`;
+            })
+            .join('');
+          return `<div class="core-row"><span class="core-label">${n}　${LAYER_NAMES[n]}</span><span class="cells">${cells || '<span class="none">這層還沒有卡片</span>'}</span></div>`;
+        })
+        .join('');
+      const deep = cards.filter((c) => stateOf(s, c.id).deepen);
+      return `<section class="topic">
+        <h2>${esc(name)}</h2>
+        <div class="core">${layers}</div>
+        ${
+          deep.length
+            ? `<h3>想深入的</h3><ul class="deep">${deep.map((c) => `<li>${esc(c.question)}</li>`).join('')}</ul>`
+            : ''
+        }
+      </section>`;
+    })
+    .join('');
+  show(`<article class="pane">
+    <h1 class="page-title">主題</h1>
+    <p class="legend"><span class="cell got"></span>搞懂了<span class="cell touched"></span>碰過<span class="cell new"></span>還沒碰過</p>
+    ${blocks || '<p class="quiet">還沒有卡片。</p>'}
+    ${demoNote()}
+  </article>`);
+}
+
+/* ---------- 設定 ---------- */
+
+function renderSettings() {
+  backBar('回首頁');
+  const s = settings();
+  const seg = (name, value, options) =>
+    `<div class="seg" role="radiogroup" aria-label="${name}">${options
+      .map(([v, label]) => `<button role="radio" aria-checked="${String(value) === String(v)}" data-set="${name}" data-val="${v}">${label}</button>`)
+      .join('')}</div>`;
+  show(`<article class="pane settings">
+    <h1 class="page-title">設定</h1>
+    <section class="setting">
+      <h2>一小組幾張</h2>
+      ${seg('setSize', s.setSize, [[1, '1'], [2, '2'], [3, '3']])}
+      <p class="quiet">最多 3 張，累的時候選 1 張。</p>
+    </section>
+    <section class="setting">
+      <h2>順序</h2>
+      ${seg('mode', s.mode, [['ask-first', '先問再解釋'], ['read-first', '先讀再問']])}
+    </section>
+    <section class="setting">
+      <h2>示範卡片</h2>
+      ${seg('showDemoWhenEmpty', s.showDemoWhenEmpty, [[true, '沒有內容時顯示'], [false, '不顯示']])}
+    </section>
+    <section class="setting">
+      <h2>研究重啟</h2>
+      <p class="quiet">綁在手上研究的小工具，第二階段才會出現。</p>
+    </section>
+    <section class="setting">
+      <h2>本機紀錄</h2>
+      <p class="quiet">作答紀錄只存在這台裝置。</p>
+      <button class="secondary danger" data-act="reset">清除本機紀錄</button>
+    </section>
+  </article>`);
+}
+
+/* ---------- 事件 ---------- */
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('button, [data-go]');
+  if (!el) return;
+  const { go, act, topic, set, val, got } = el.dataset;
+  if (go === 'home') return renderHome();
+  if (go === 'topics') return renderTopics();
+  if (go === 'settings') return renderSettings();
+  if (topic !== undefined) {
+    store.update((s) => (s.topic = topic || null));
+    for (const b of view.querySelectorAll('[data-topic]')) b.setAttribute('aria-checked', String(b === el));
+    return;
+  }
+  if (set) {
+    const v = val === 'true' ? true : val === 'false' ? false : /^\d+$/.test(val) ? Number(val) : val;
+    store.update((s) => (s.settings[set] = v));
+    for (const b of el.parentElement.children) b.setAttribute('aria-checked', String(b === el));
+    if (set === 'showDemoWhenEmpty') boot().then(renderSettings);
+    return;
+  }
+  if (got !== undefined) return moveToGot(Number(got));
+  switch (act) {
+    case 'start':
+      return startSet();
+    case 'to-question':
+      return renderQuestion();
+    case 'unsure':
+      return submit(true);
+    case 'next':
+      return next();
+    case 'later': {
+      const c = card();
+      const on = app.session.laterFor !== c.id;
+      store.update((s) => {
+        const prev = stateOf(s, c.id);
+        if (on) s.cardState[c.id] = { ...later(prev), prevDue: prev.due };
+        else s.cardState[c.id] = { ...prev, due: prev.prevDue ?? prev.due };
+      });
+      app.session.laterFor = on ? c.id : null;
+      el.setAttribute('aria-pressed', String(on));
+      return;
+    }
+    case 'deepen': {
+      const c = card();
+      let on;
+      store.update((s) => {
+        const prev = stateOf(s, c.id);
+        on = !prev.deepen;
+        s.cardState[c.id] = { ...prev, deepen: on };
+      });
+      el.setAttribute('aria-pressed', String(on));
+      return;
+    }
+    case 'reset':
+      if (el.dataset.armed) {
+        store.reset();
+        el.textContent = '已清除';
+        el.disabled = true;
+      } else {
+        el.dataset.armed = '1';
+        el.textContent = '再按一次確認清除';
+      }
+      return;
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target.dataset.form !== 'answer') return;
+  e.preventDefault();
+  const v = view.querySelector('#answer').value.trim();
+  submit(!v);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.id === 'answer') {
+    e.preventDefault();
+    e.target.form.requestSubmit();
+  }
+  if (e.key === 'Escape' && app.session) renderHome();
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+boot();

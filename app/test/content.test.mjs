@@ -1,0 +1,101 @@
+// 執行：node --test app/test/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parsePublish, parseContentItem, reviewMatches } from '../js/content.js';
+import { assess } from '../js/grader.js';
+import { pickSet, afterAnswer } from '../js/scheduler.js';
+
+const SAMPLE = `---
+id: sample-item   # 註解
+topic: 測試主題
+status: 待審
+updated: 2026-12-10
+sources:
+  - id: S1
+    type: 論文
+    citation: 作者, 2020, 標題, 期刊
+    url: https://example.org/a#b
+  - id: S2
+    type: 書
+    citation: 另一本
+---
+
+## 重點
+- 說法一。[S1]
+- 說法二。[S2]
+
+## 卡片
+### Q1（層級 1）
+- 問題：測試問題一？
+- 參考答案：參考答案一。
+- 評分要點：量測方式；樣本來源
+- 提示：一則提示。
+- 出處：[S1]
+
+### Q2（層級 3）
+- 問題：測試問題二？
+- 參考答案：參考答案二，
+  接續的一行。
+- 評分要點：
+  - 第一點
+  - 第二點
+- 出處：[S1][S2]
+`;
+
+test('parsePublish 讀表格、略過表頭與分隔列、取出連結目標', () => {
+  const md = `| 內容 id | 內容檔 | 查核紀錄 | 登記日期 |
+|---|---|---|---|
+| \`sample-item\` | [x](content/測試/sample.md) | review/sample-item.md | 2026-12-11 |
+
+（目前沒有內容）`;
+  assert.deepEqual(parsePublish(md), [
+    { id: 'sample-item', contentPath: 'content/測試/sample.md', reviewPath: 'review/sample-item.md', date: '2026-12-11' },
+  ]);
+  assert.deepEqual(parsePublish('| 內容 id | 內容檔 | 查核紀錄 | 登記日期 |\n|---|---|---|---|'), []);
+});
+
+test('parseContentItem 轉出卡片', () => {
+  const cards = parseContentItem(SAMPLE);
+  assert.equal(cards.length, 2);
+  const [a, b] = cards;
+  assert.equal(a.id, 'sample-item#Q1');
+  assert.equal(a.topic, '測試主題');
+  assert.equal(a.level, 1);
+  assert.deepEqual(a.rubric, ['量測方式', '樣本來源']);
+  assert.deepEqual(a.cite, ['S1']);
+  assert.equal(a.sources[0].url, 'https://example.org/a#b');
+  assert.deepEqual(a.keyPoints, ['說法一。[S1]', '說法二。[S2]']);
+  assert.equal(b.level, 3);
+  assert.equal(b.answer, '參考答案二，接續的一行。');
+  assert.deepEqual(b.rubric, ['第一點', '第二點']);
+  assert.equal(b.sources.length, 2);
+});
+
+test('reviewMatches 要求通過且版本相同', () => {
+  const r = (v, d) => `---\ncontent_id: x\ncontent_updated: ${d}\nverdict: ${v}\n---\n`;
+  assert.equal(reviewMatches(r('通過', '2026-12-10'), '2026-12-10'), true);
+  assert.equal(reviewMatches(r('退回', '2026-12-10'), '2026-12-10'), false);
+  assert.equal(reviewMatches(r('通過', '2026-12-09'), '2026-12-10'), false);
+});
+
+test('assess 分出答到與可補上的，不確定時全部攤開', () => {
+  const card = { rubric: ['自陳量表', '經驗取樣法'] };
+  assert.deepEqual(assess(card, '他們用自陳量表問受試者'), { unsure: false, got: [0], missing: [1] });
+  assert.deepEqual(assess(card, '', {}), { unsure: true, got: [], missing: [0, 1] });
+  assert.deepEqual(assess(card, '有寫', { unsure: true }).unsure, true);
+});
+
+test('pickSet 最多抽 size 張、新卡片先出低層級，afterAnswer 拉長間隔', () => {
+  const cards = [1, 2, 3, 1, 2].map((level, i) => ({ id: `c${i}`, level }));
+  const store = { cardState: {} };
+  const set = pickSet(cards, store, 3, 0, () => 0.5);
+  assert.equal(set.length, 3);
+  assert.equal(set[0].level, 1);
+  const s1 = afterAnswer({ status: 'new', intervalDays: 0 }, { unsure: false, got: [0], missing: [] }, 0);
+  assert.equal(s1.status, 'got');
+  const s2 = afterAnswer(s1, { unsure: false, got: [0], missing: [] }, 0);
+  assert.ok(s2.intervalDays > s1.intervalDays);
+  const s3 = afterAnswer(s2, { unsure: true, got: [], missing: [0] }, 0);
+  assert.equal(s3.status, 'got');
+  assert.equal(s3.intervalDays, 0.5);
+});

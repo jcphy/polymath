@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jcphy/polymath/app/schema/card.schema.json",
+  "title": "Polymath 卡片",
+  "description": "App 內部使用的卡片形狀。正式內容由 content/ 的 Markdown（格式見 ROLES.md）轉換而來；示範卡片直接用這個形狀寫在 app/demo/cards.json。",
+  "type": "object",
+  "required": ["id", "topic", "level", "question", "answer", "rubric"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "全專案唯一。由內容 id 加卡片編號組成，例如 positive-psych-measurement#Q1" },
+    "itemId": { "type": "string", "description": "所屬內容項目的 id（PUBLISH.md 第一欄）" },
+    "topic": { "type": "string", "description": "主題名稱，例如 正向心理學、半導體產業" },
+    "space": { "enum": ["A", "B"], "default": "A", "description": "A 好奇心空間；B 研究重啟（第二階段，目前不使用）" },
+    "level": { "enum": [1, 2, 3], "description": "理解層級：1 講得出大架構、2 知道去哪查怎麼拆、3 細節" },
+    "question": { "type": "string" },
+    "answer": { "type": "string", "description": "參考答案，回饋時顯示在「補上缺的部分」" },
+    "rubric": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "評分要點。每條是一個獨立的重點，App 用它分出「你答到的」和「可以補上的」" },
+    "tip": { "type": "string", "description": "一則提示或冷知識" },
+    "cite": { "type": "array", "items": { "type": "string", "pattern": "^S\\d+$" }, "description": "這張卡片引用的來源 id" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "citation"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "citation": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "keyPoints": { "type": "array", "items": { "type": "string" }, "description": "內容項目的「重點」，先讀模式會先顯示" },
+    "updated": { "type": "string" },
+    "demo": { "type": "boolean", "description": "true 表示示範卡片，不是查核過的事實。只在 demo/cards.json 使用" }
+  }
+}
