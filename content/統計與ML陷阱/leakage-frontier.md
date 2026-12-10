@@ -2,7 +2,7 @@
 id: ml-leakage-frontier
 topic: 統計與 ML 陷阱
 status: 待審
-updated: 2026-12-10
+updated: 2026-12-10.v2
 sources:
   - id: S1
     type: 論文
@@ -24,13 +24,21 @@ sources:
     type: 筆記
     citation: 使用者筆記《Linear_probe_重新訓練最後一層》限制一節（擺拍資料庫中張嘴只出現在 surprised 與 fearful）
     url: Obsidian Vault/Notes/Linear_probe_重新訓練最後一層.md
+  - id: S6
+    type: 書
+    citation: Narayanan, A., & Kapoor, S., 2024, AI Snake Oil, Princeton University Press
+    url: https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil
+  - id: S7
+    type: 網站
+    citation: UC Berkeley School of Information, 2026-07-28, Sayash Kapoor joins UC Berkeley（到任新聞）
+    url: https://www.ischool.berkeley.edu/news/2026/sayash-kapoor-joins-uc-berkeley-focus-artificial-intelligence
 ---
 
 ## 重點
 
 ### 1. ML 版的再現性危機：資料洩漏
 
-- Kapoor 與 Narayanan（2023，普林斯頓）整理 22 篇指出洩漏問題的文獻，發現至少 **17 個領域、294 篇論文**受資料洩漏影響。[S1]
+- Kapoor 與 Narayanan（2023，論文發表時兩人皆在普林斯頓）整理 22 篇指出洩漏問題的文獻，發現至少 **17 個領域、294 篇論文**受資料洩漏影響。[S1]
 - 他們把洩漏分成 **8 類**，從教科書級錯誤（例如沒有分開訓練與測試集）到仍未解決的研究問題；並提出含 21 個問題的「模型資訊表」（model info sheet），要求作者論證三件事：訓練與測試乾淨分開、特徵是正當的、測試集的分佈符合想推論的對象。[S1]
 - 案例：內戰預測。12 篇符合條件、有公開程式與資料的論文中，**4 篇有錯誤**，而且剛好就是那 4 篇聲稱複雜 ML 模型勝過傳統 logistic regression；修正後，複雜模型不再明顯勝出。12 篇中有 9 篇沒有任何顯著性檢定或不確定性估計。[S1]
 
@@ -47,7 +55,7 @@ sources:
 
 ### 4. 多重比較：死鮭魚
 
-- Bennett 等人把一條死掉的大西洋鮭魚放進 fMRI，「請它」判斷照片中人物的感受。沒有做多重比較校正時，鮭魚腦部出現統計顯著的「活化」；校正後就消失。[S4] 這個示範後來獲得搞笑諾貝爾獎（神經科學類）。[S4]（獲獎年份來源頁未寫明，一般記為 2012 年，不確定。）
+- Bennett 等人把一條死掉的大西洋鮭魚放進 fMRI，「請它」判斷照片中人物的感受。沒有做多重比較校正時，鮭魚腦部出現統計顯著的「活化」；校正後就消失。[S4] 這個示範在 2012 年獲得搞笑諾貝爾獎（神經科學類）。[S4]
 
 ### 共通訊息
 
@@ -55,8 +63,8 @@ sources:
 
 ## 人物與機構
 
-- Arvind Narayanan 與 Sayash Kapoor（普林斯頓大學）：資料洩漏與 ML 再現性研究；兩人也合著《AI Snake Oil》。[S1]（書名本檔未附來源，不確定，不做成卡片。）
-- John Zech、Eric Oermann 等（論文發表時於西奈山醫院系統）：跨院泛化研究。[S2]（所屬單位依論文，未另行查證。）
+- Arvind Narayanan（普林斯頓大學）與 Sayash Kapoor（論文發表時在普林斯頓，現為加州大學柏克萊分校資訊學院助理教授）：資料洩漏與 ML 再現性研究；兩人也合著《AI Snake Oil》（Princeton University Press, 2024）。[S1][S6][S7]
+- Eric Oermann 等（西奈山伊坎醫學院）；第一作者 John Zech 屬 California Pacific Medical Center：跨院泛化研究。[S2]
 - Robert Geirhos、Felix Wichmann、Matthias Bethge（德國圖賓根大學）：捷徑學習。[S3]（所屬單位依 arXiv 與圖賓根大學典藏頁，未另行查證現職。）
 - Craig Bennett：死鮭魚示範。[S4]
 

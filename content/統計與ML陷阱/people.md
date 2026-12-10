@@ -2,12 +2,12 @@
 id: stats-ml-people
 topic: 統計與 ML 陷阱
 status: 待審
-updated: 2026-12-10
+updated: 2026-12-10.v2
 sources:
   - id: S1
     type: 網站
-    citation: Wikipedia, Why Most Published Research Findings Are False（Ioannidis 所屬單位與批評）
-    url: https://en.wikipedia.org/wiki/Why_Most_Published_Research_Findings_Are_False
+    citation: Stanford Profiles, John P.A. Ioannidis（史丹佛大學醫學院教授頁）
+    url: https://med.stanford.edu/profiles/john-ioannidis
   - id: S2
     type: 網站
     citation: BPS Research Digest, What happened when psychologists tried to replicate 100 previously published findings（開放科學中心、Brian Nosek）
@@ -44,6 +44,14 @@ sources:
     type: 網站
     citation: Harvard T.H. Chan School of Public Health, 2025, Measuring a life well lived（COS 託管全球興盛研究資料）
     url: https://hsph.harvard.edu/news/measuring-a-life-well-lived/
+  - id: S11
+    type: 網站
+    citation: UC Berkeley School of Information, 2026-07-28, Sayash Kapoor joins UC Berkeley（到任新聞）
+    url: https://www.ischool.berkeley.edu/news/2026/sayash-kapoor-joins-uc-berkeley-focus-artificial-intelligence
+  - id: S12
+    type: 論文
+    citation: Jager, L. R., & Leek, J. T., 2014, An estimate of the science-wise false discovery rate and application to the top medical literature, Biostatistics, 15(1), 1–12
+    url: https://utstat.utoronto.ca/reid/sta2201s/Biostat-2014-Jager-1-12.pdf
 ---
 
 ## 重點
@@ -52,7 +60,7 @@ sources:
 
 | 人物／機構 | 為什麼值得認識 |
 |---|---|
-| John Ioannidis（史丹佛大學醫學院） | 2005 年〈為什麼大多數已發表的研究發現是錯的〉，用先驗機率、檢定力與偏誤解釋偽陽性；也被批評過於悲觀。[S1] |
+| John Ioannidis（史丹佛大學醫學院） | 2005 年〈為什麼大多數已發表的研究發現是錯的〉，用先驗機率、檢定力與偏誤解釋偽陽性；也被批評過於悲觀（Jager 與 Leek 估計約 14%）。[S1][S12] |
 | Brian Nosek 與開放科學中心（COS） | 推動 2015 年心理學 100 個研究的大型重複；COS 也替全球興盛研究託管公開資料。[S2][S10] |
 | Simmons、Nelson、Simonsohn | 「研究者自由度」與披頭四示範，讓 p-hacking 成為人人知道的詞。[S3] |
 | Ronald Wasserstein（美國統計學會） | 2016 年 ASA p 值聲明的第一作者。[S9] |
@@ -69,7 +77,7 @@ sources:
 
 | 人物 | 為什麼值得認識 |
 |---|---|
-| Arvind Narayanan 與 Sayash Kapoor（普林斯頓） | 系統性整理 ML 研究中的 8 類資料洩漏，提出模型資訊表。[S5] |
+| Arvind Narayanan（普林斯頓）與 Sayash Kapoor（論文發表時在普林斯頓，2026 年起任加州大學柏克萊分校資訊學院助理教授） | 系統性整理 ML 研究中的 8 類資料洩漏，提出模型資訊表。[S5][S11] |
 | Robert Geirhos 等 | 提出「捷徑學習」這個統一框架。[S8] |
 
 ## 人物與機構
@@ -80,10 +88,10 @@ sources:
 
 ### Q1（層級 1）
 - 問題：如果你想追蹤「研究可不可信」這個議題，有哪個機構和哪位學者值得關注？
-- 參考答案：例如開放科學中心（Brian Nosek）、John Ioannidis；ML 方面可以關注普林斯頓的 Narayanan 與 Kapoor。
+- 參考答案：例如開放科學中心（Brian Nosek）、John Ioannidis；ML 方面可以關注 Narayanan（普林斯頓）與 Kapoor（現於柏克萊）。
 - 評分要點：說出任一個即可。
 - 提示：開放科學中心也替全球興盛研究託管公開資料，和幸福感主題連得起來。
-- 出處：[S1][S2][S5][S10]
+- 出處：[S1][S2][S5][S10][S11]
 
 ### Q2（層級 2）
 - 問題：神經影像領域中，「樣本太小」與「double dipping」各有一篇代表性的警示論文，作者是誰？
