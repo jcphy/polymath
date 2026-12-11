@@ -46,7 +46,9 @@ export function addAttempt(a) {
   });
 }
 
+// 清除作答紀錄與卡片狀態，保留設定（含模型連線）
 export function reset() {
-  mem = blank();
+  const keep = load().settings;
+  mem = { ...blank(), settings: keep };
   save();
 }

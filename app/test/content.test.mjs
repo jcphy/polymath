@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePublish, parseContentItem, reviewMatches } from '../js/content.js';
-import { assess } from '../js/grader.js';
+import { assess, conceptScore } from '../js/grader.js';
+import { normalize } from '../js/llm.js';
 import { pickSet, afterAnswer } from '../js/scheduler.js';
 
 const SAMPLE = `---
@@ -124,4 +125,29 @@ test('pickSet 最多抽 size 張、新卡片先出低層級，afterAnswer 拉長
   const s3 = afterAnswer(s2, { unsure: true, got: [], missing: [0] }, 0);
   assert.equal(s3.status, 'got');
   assert.equal(s3.intervalDays, 0.5);
+});
+
+test('conceptScore：講到 1、一半 0.5', () => {
+  assert.deepEqual(conceptScore({ got: [0], partial: [1], missing: [2] }), { value: 1.5, max: 3 });
+  assert.deepEqual(conceptScore({ got: [], missing: [0, 1] }), { value: 0, max: 2 });
+});
+
+test('normalize：丟掉不在回答裡的引文，限制延伸等級，忽略重複與越界的要點', () => {
+  const card = { rubric: ['甲', '乙'] };
+  const answer = '我覺得甲很重要，因為丙';
+  const r = normalize(card, {
+    points: [
+      { i: 0, verdict: 'got', quote: '甲很重要', note: 'ok' },
+      { i: 0, verdict: 'missing', quote: '' },
+      { i: 5, verdict: 'got' },
+      { i: 1, verdict: 'weird', quote: '捏造的引文' },
+    ],
+    elaboration: { level: 9, note: '補了丙', unverified: ['因為丙', '不在回答裡'], conflicts: [{ quote: '丙', source_says: '來源寫丁' }, { quote: '不存在', source_says: 'x' }] },
+  }, answer);
+  assert.deepEqual([r.got, r.partial, r.missing], [[0], [], [1]]);
+  assert.equal(r.notes[0].quote, '甲很重要');
+  assert.equal(r.notes[1].quote, '');
+  assert.equal(r.elaboration.level, 0);
+  assert.deepEqual(r.elaboration.unverified, ['因為丙']);
+  assert.deepEqual(r.elaboration.conflicts, [{ quote: '丙', sourceSays: '來源寫丁' }]);
 });

@@ -41,4 +41,10 @@ export function assess(card, answer, { unsure = false } = {}) {
   return { unsure: false, got, missing };
 }
 
+/** 重要概念分數：講到 1、講到一半 0.5。回傳 { value, max } */
+export function conceptScore(r) {
+  const max = r.got.length + (r.partial?.length || 0) + r.missing.length;
+  return { value: r.got.length + 0.5 * (r.partial?.length || 0), max };
+}
+
 export { CJK };

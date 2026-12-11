@@ -1,9 +1,10 @@
 import { DEFAULTS, MAX_SET_SIZE, PATHS } from './config.js';
 import { loadPublishedCards } from './content.js';
-import { assess, coverage } from './grader.js';
+import { assess, coverage, conceptScore } from './grader.js';
 import { pickSet, stateOf, afterAnswer, later } from './scheduler.js';
 import * as store from './store.js';
 import { icon } from './icons.js';
+import { assessWithModel, isConfigured, ping, PRESETS } from './llm.js';
 
 const LAYER_NAMES = { 1: '講得出大架構', 2: '知道去哪查、怎麼拆', 3: '細節' };
 
@@ -96,6 +97,7 @@ function backBar(label = '回首頁', title = '') {
 }
 
 function show(html, focusSel) {
+  stopMic();
   view.innerHTML = html;
   view.scrollTop = 0;
   window.scrollTo(0, 0);
@@ -218,11 +220,15 @@ function renderQuestion() {
       ${c.demo ? '<p class="demo-tag">示範</p>' : ''}
       <form class="answer-form" data-form="answer">
         <label class="sr-only" for="answer">你的回答</label>
-        <textarea id="answer" name="answer" rows="5" aria-describedby="q" placeholder="用自己的話寫，幾個關鍵字也可以。"></textarea>
+        <div class="answer-box">
+          <textarea id="answer" name="answer" rows="5" aria-describedby="q" placeholder="${Speech ? '用自己的話說或寫，幾個關鍵字也可以。' : '用自己的話寫，或按鍵盤上的麥克風用說的。'}"></textarea>
+          ${micButton()}
+        </div>
         <div class="actions">
           <button type="submit" class="primary" data-act="submit">${icon.arrow()}<span>看回饋</span></button>
           <button type="button" class="secondary" data-act="unsure">我不確定</button>
         </div>
+        <p class="mic-note quiet small" role="status"></p>
         <p class="hint-keys">⌘ / Ctrl + Enter 送出</p>
       </form>
     </article>`,
@@ -230,32 +236,105 @@ function renderQuestion() {
   );
 }
 
-function submit(unsure) {
+function llmConfig() {
+  return store.load().settings.llm || {};
+}
+
+/** 排程只分「全部講到」與否：講到一半的算還沒講到 */
+const forSchedule = (r) => ({ ...r, missing: [...r.missing, ...(r.partial || [])] });
+
+async function submit(unsure) {
   const c = card();
+  const sess = app.session;
   const answer = unsure ? '' : (view.querySelector('#answer')?.value || '').trim();
-  const result = assess(c, answer, { unsure });
-  app.session.answer = answer;
-  app.session.result = result;
-  store.addAttempt({ cardId: c.id, at: Date.now(), answer, unsure: result.unsure, got: result.got, missing: result.missing });
-  app.session.prevState = stateOf(store.load(), c.id);
-  store.update((s) => (s.cardState[c.id] = afterAnswer(app.session.prevState, result)));
+  let result = assess(c, answer, { unsure });
+  if (!result.unsure && isConfigured(llmConfig())) {
+    renderJudging(c, answer);
+    try {
+      result = await assessWithModel(llmConfig(), c, answer);
+    } catch (e) {
+      result.fallback = e.message;
+    }
+    if (app.session !== sess || card() !== c) return; // 使用者已離開
+  }
+  sess.answer = answer;
+  sess.result = result;
+  store.addAttempt({
+    cardId: c.id, at: Date.now(), answer, unsure: result.unsure,
+    got: result.got, partial: result.partial || [], missing: result.missing, by: result.by || 'local',
+    concept: result.unsure ? null : conceptScore(result), elaboration: result.elaboration?.level ?? null,
+  });
+  sess.prevState = stateOf(store.load(), c.id);
+  store.update((s) => (s.cardState[c.id] = afterAnswer(sess.prevState, forSchedule(result))));
   renderFeedback(true);
+}
+
+function renderJudging(c, answer) {
+  backBar('離開', c.topic);
+  show(`<article class="pane feedback" aria-busy="true">
+    <p class="asked">${md(c.question)}</p>
+    <section class="fb">
+      <h2>正在對照你的回答</h2>
+      <blockquote class="yours">${esc(answer)}</blockquote>
+      <div class="judging" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+  </article>`);
 }
 
 function moveToGot(idx) {
   const r = app.session.result;
   r.missing = r.missing.filter((i) => i !== idx);
+  r.partial = (r.partial || []).filter((i) => i !== idx);
   r.got = [...r.got, idx].sort((a, b) => a - b);
+  if (r.notes?.[idx]) r.notes[idx].note = '';
   r.unsure = false;
   const c = card();
   // 使用者自己判斷有答到：用修正後的結果重算這張卡片的狀態
   store.update((s) => {
     const now = stateOf(s, c.id);
-    let next = { ...afterAnswer(app.session.prevState, r), deepen: now.deepen };
+    let next = { ...afterAnswer(app.session.prevState, forSchedule(r)), deepen: now.deepen };
     if (app.session.laterFor === c.id) next = { ...later(next), prevDue: next.due };
     s.cardState[c.id] = next;
   });
   renderFeedback(false);
+}
+
+const ELAB = ['沒有超出要點', '有延伸', '正確延伸', '延伸並連結'];
+
+function elaborationBlock(e) {
+  if (!e) return '';
+  const parts = [];
+  if (e.note) parts.push(`<p class="extra">${icon.plus()}<span>${esc(e.note)}</span></p>`);
+  if (e.conflicts?.length)
+    parts.push(`<ul class="check-list">${e.conflicts
+      .map((c) => `<li><q>${esc(c.quote)}</q><span>來源的寫法：${esc(c.sourceSays)}</span></li>`)
+      .join('')}</ul>`);
+  if (e.unverified?.length)
+    parts.push(`<p class="quiet small">這些說法這張卡片的來源沒有提到，無法查證：${e.unverified.map((q) => `<q>${esc(q)}</q>`).join('、')}</p>`);
+  return parts.join('');
+}
+
+/** 分數列：低調、只看這一題，不累計 */
+function scoreStrip(r) {
+  if (r.unsure) return '';
+  const cs = conceptScore(r);
+  if (!cs.max) return '';
+  const seg = [
+    ...r.got.map(() => 'full'),
+    ...(r.partial || []).map(() => 'half'),
+    ...r.missing.map(() => 'empty'),
+  ].map((k) => `<span class="seg-${k}"></span>`).join('');
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  const e = r.elaboration;
+  const elab = e
+    ? `<div class="score"><span class="score-label">延伸</span><span class="dots" aria-hidden="true">${[1, 2, 3]
+        .map((n) => `<span class="${n <= e.level ? 'on' : ''}"></span>`)
+        .join('')}</span><span class="score-val">${e.level} / 3・${ELAB[e.level]}</span></div>`
+    : `<div class="score is-off"><span class="score-label">延伸</span><span class="score-val">要接語言模型才看得出來</span></div>`;
+  return `<div class="scores" aria-label="這一題的對照">
+    <div class="score"><span class="score-label">重要概念</span><span class="meter" aria-hidden="true">${seg}</span><span class="score-val">${fmt(cs.value)} / ${cs.max}</span></div>
+    ${elab}
+  </div>`;
 }
 
 function rightBlock(c, r, answer) {
@@ -263,10 +342,23 @@ function rightBlock(c, r, answer) {
     return `<p>你選了「不確定」。這是有用的訊號：這張卡片會早一點再回來，下面直接把完整的樣子攤開。</p>`;
   }
   const yours = `<blockquote class="yours">${esc(answer)}</blockquote>`;
-  if (!r.got.length) {
-    return `${yours}<p>下面這幾點，對照看看你是不是用別的說法講到了同一件事，是的話按「我有答到」。</p>`;
+  const partial = r.partial || [];
+  const extra = elaborationBlock(r.elaboration);
+  if (!r.got.length && !partial.length) {
+    return `${yours}${extra}<p>下面這幾點，對照看看你是不是用別的說法講到了同一件事，是的話按「我有答到」。</p>`;
   }
-  return `${yours}<ul class="got">${r.got.map((i) => `<li>${icon.check()}<span>${md(c.rubric[i])}</span></li>`).join('')}</ul>`;
+  const detail = (i) => {
+    const n = r.notes?.[i];
+    if (!n || (!n.quote && !n.note)) return '';
+    return `<span class="why">${n.quote ? `<q>${esc(n.quote)}</q>` : ''}${n.note ? `<span>${esc(n.note)}</span>` : ''}</span>`;
+  };
+  const items = [
+    ...r.got.map((i) => `<li class="is-got">${icon.check()}<span class="pt"><span>${md(c.rubric[i])}</span>${detail(i)}</span></li>`),
+    ...partial.map(
+      (i) => `<li class="is-half"><span class="half" aria-hidden="true"></span><span class="pt"><span>${md(c.rubric[i])}<span class="tag">講到一半</span></span>${detail(i)}<button class="text-btn" data-got="${i}">我有講完整</button></span></li>`
+    ),
+  ].join('');
+  return `${yours}<ul class="got">${items}</ul>${extra}`;
 }
 
 function renderFeedback(animate) {
@@ -292,9 +384,11 @@ function renderFeedback(animate) {
   show(
     `<article class="pane feedback ${animate ? 'enter' : ''}">
       <p class="asked">${md(c.question)}</p>
+      ${scoreStrip(r)}
       <section class="fb fb-right" aria-labelledby="h-right">
-        <h2 id="h-right">${r.unsure ? '先停在這裡也可以' : r.got.length ? '你答對的部分' : '你寫下的版本'}</h2>
+        <h2 id="h-right">${r.unsure ? '先停在這裡也可以' : r.got.length || r.partial?.length ? '你答對的部分' : '你寫下的版本'}</h2>
         ${rightBlock(c, r, sess.answer)}
+        ${r.fallback ? `<p class="quiet small">這次改用本機比對：${esc(r.fallback)}</p>` : ''}
       </section>
       <section class="fb fb-missing" aria-labelledby="h-missing">
         <h2 id="h-missing">${r.unsure ? '完整的樣子' : '補上缺的部分'}</h2>
@@ -371,6 +465,35 @@ function renderTopics() {
 
 /* ---------- 設定 ---------- */
 
+function judgeSetting() {
+  const c = llmConfig();
+  const on = !!c.enabled;
+  return `<section class="setting" aria-labelledby="h-judge">
+    <h2 id="h-judge">回饋怎麼對照</h2>
+    <div class="seg" role="radiogroup" aria-label="回饋怎麼對照">
+      <button role="radio" aria-checked="${!on}" data-llm-enabled="false">本機比對</button>
+      <button role="radio" aria-checked="${on}" data-llm-enabled="true">語言模型</button>
+    </div>
+    <p class="quiet">${on
+      ? '逐條判斷每個要點講到、講到一半或還沒講到，引用你的原話，只用參考答案補充。'
+      : '用關鍵字粗略比對，不需要網路。對不上的要點可以自己按「我有答到」。'}</p>
+    ${on ? `<div class="llm-form">
+      <div class="presets" role="group" aria-label="常用設定">${PRESETS.map(
+        (p, i) => `<button class="chip" data-preset="${i}" aria-pressed="${c.baseUrl === p.baseUrl}">${esc(p.label)}</button>`
+      ).join('')}</div>
+      <label class="field"><span>網址</span><input id="llm-baseUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${esc(c.baseUrl || '')}" placeholder="https://…/v1"></label>
+      <label class="field"><span>模型</span><input id="llm-model" type="text" autocomplete="off" spellcheck="false" value="${esc(c.model || '')}" placeholder="例如 gemini-flash-latest"></label>
+      <label class="field"><span>金鑰</span><input id="llm-apiKey" type="password" autocomplete="off" spellcheck="false" value="${esc(c.apiKey || '')}" placeholder="本機模型可以留空"></label>
+      <p class="quiet small">網址、模型與金鑰只存在這台裝置，不會上傳到 repo。手機請用 Gemini 這類 https 服務；電腦上的本機模型手機連不到。</p>
+      <div class="actions"><button class="secondary" data-act="ping">測試連線</button><span class="ping-status" role="status"></span></div>
+    </div>` : ''}
+  </section>`;
+}
+
+function saveLlm(patch) {
+  store.update((s) => (s.settings.llm = { ...(s.settings.llm || {}), ...patch }));
+}
+
 function renderSettings() {
   backBar('回首頁');
   const s = settings();
@@ -389,6 +512,7 @@ function renderSettings() {
       <h2>順序</h2>
       ${seg('mode', s.mode, [['ask-first', '先問再解釋'], ['read-first', '先讀再問']])}
     </section>
+    ${judgeSetting()}
     <section class="setting">
       <h2>示範卡片</h2>
       ${seg('showDemoWhenEmpty', s.showDemoWhenEmpty, [[true, '沒有內容時顯示'], [false, '不顯示']])}
@@ -427,12 +551,27 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (got !== undefined) return moveToGot(Number(got));
+  if (el.dataset.llmEnabled !== undefined) {
+    saveLlm({ enabled: el.dataset.llmEnabled === 'true' });
+    renderSettings();
+    view.querySelector('#h-judge')?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (el.dataset.preset !== undefined) {
+    const p = PRESETS[Number(el.dataset.preset)];
+    saveLlm({ baseUrl: p.baseUrl, model: p.model || llmConfig().model || '' });
+    renderSettings();
+    view.querySelector('#h-judge')?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (act === 'mic') return toggleMic(el);
   switch (act) {
     case 'start':
       return startSet();
     case 'to-question':
       return renderQuestion();
     case 'unsure':
+      stopMic();
       return submit(true);
     case 'next':
       return next();
@@ -459,6 +598,23 @@ document.addEventListener('click', (e) => {
       el.setAttribute('aria-pressed', String(on));
       return;
     }
+    case 'ping': {
+      const status = view.querySelector('.ping-status');
+      el.disabled = true;
+      status.textContent = '連線中…';
+      status.className = 'ping-status';
+      ping(llmConfig())
+        .then(() => {
+          status.textContent = '連得上，可以用了。';
+          status.classList.add('ok');
+        })
+        .catch((err) => {
+          status.textContent = err.message;
+          status.classList.add('err');
+        })
+        .finally(() => (el.disabled = false));
+      return;
+    }
     case 'reset':
       if (el.dataset.armed) {
         store.reset();
@@ -472,9 +628,71 @@ document.addEventListener('click', (e) => {
   }
 });
 
+document.addEventListener('input', (e) => {
+  const m = e.target.id?.match(/^llm-(baseUrl|model|apiKey)$/);
+  if (m) saveLlm({ [m[1]]: e.target.value.trim() });
+});
+
+/* ---------- 語音輸入 ---------- */
+
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+
+function micButton() {
+  if (!Speech) return '';
+  return `<button type="button" class="mic" data-act="mic" aria-pressed="false" aria-label="用說的回答">${icon.mic()}<span>用說的</span></button>`;
+}
+
+function stopMic() {
+  if (rec) {
+    try { rec.stop(); } catch { /* 已停止 */ }
+  }
+}
+
+function toggleMic(btn) {
+  if (rec) return stopMic();
+  const ta = view.querySelector('#answer');
+  if (!ta) return;
+  const base = ta.value ? ta.value.replace(/\s*$/, '') + (/[。，！？,.!?]$/.test(ta.value.trim()) ? '' : '，') : '';
+  let finalText = '';
+  rec = new Speech();
+  rec.lang = store.load().settings.speechLang || 'zh-TW';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      if (r.isFinal) finalText += r[0].transcript;
+      else interim += r[0].transcript;
+    }
+    ta.value = base + finalText + interim;
+  };
+  const end = () => {
+    rec = null;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.querySelector('span').textContent = '用說的';
+    ta.value = base + finalText || ta.value;
+  };
+  rec.onend = end;
+  rec.onerror = (ev) => {
+    const msg = ev.error === 'not-allowed' ? '沒有麥克風權限。也可以用鍵盤上的聽寫。' : ev.error === 'no-speech' ? '' : '語音辨識暫時不能用，可以改用鍵盤上的聽寫。';
+    const hint = view.querySelector('.mic-note');
+    if (hint && msg) hint.textContent = msg;
+  };
+  try {
+    rec.start();
+    btn.setAttribute('aria-pressed', 'true');
+    btn.querySelector('span').textContent = '說完了';
+  } catch {
+    rec = null;
+  }
+}
+
 document.addEventListener('submit', (e) => {
   if (e.target.dataset.form !== 'answer') return;
   e.preventDefault();
+  stopMic();
   const v = view.querySelector('#answer').value.trim();
   submit(!v);
 });
